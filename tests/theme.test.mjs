@@ -9,7 +9,7 @@ const source = readFileSync(new URL('../src/scripts/theme.js', import.meta.url),
 function page({ stored = {}, defaultTheme = 'light', blockedStorage = false } = {}) {
   const classes = new Set()
   const root = {
-    dataset: { defaultTheme, defaultPalette: 'fresh' },
+    dataset: { defaultTheme },
     style: {},
     classList: {
       toggle(name, enabled) {
@@ -23,8 +23,8 @@ function page({ stored = {}, defaultTheme = 'light', blockedStorage = false } = 
       }
     },
     getAttribute(name) {
-      const [, , palette, mode] = name.split('-')
-      return THEME_COLORS[palette]?.[mode]
+      const [, , mode] = name.split('-')
+      return THEME_COLORS[mode]
     }
   }
   const handlers = {}
@@ -73,52 +73,43 @@ function page({ stored = {}, defaultTheme = 'light', blockedStorage = false } = 
   }
 }
 
-function expectPaint(p, palette, dark) {
-  assert.equal(p.root.style.backgroundColor, THEME_COLORS[palette][dark ? 'dark' : 'light'])
+function expectPaint(p, dark) {
+  assert.equal(p.root.style.backgroundColor, THEME_COLORS[dark ? 'dark' : 'light'])
   assert.equal(p.meta.content, p.root.style.backgroundColor)
   assert.equal(p.classes.has('dark'), dark)
-  assert.equal(p.classes.has('fresh'), palette === 'fresh')
+  assert.equal(p.classes.has('fresh'), false)
 }
 
-test('first paint respects both saved palettes and light/dark themes', () => {
-  for (const palette of ['ink', 'fresh']) {
-    for (const theme of ['light', 'dark']) {
-      const p = page({ stored: { 'ink-palette': palette, 'ink-theme': theme } })
-      expectPaint(p, palette, theme === 'dark')
-    }
+test('first paint respects light/dark mode and ignores old palette preferences', () => {
+  for (const theme of ['light', 'dark']) {
+    const p = page({ stored: { 'ink-palette': 'fresh', 'ink-theme': theme } })
+    expectPaint(p, theme === 'dark')
   }
 })
 
-test('switches toggle light/dark and update the palette and browser chrome together', () => {
+test('theme switch updates light/dark mode and browser chrome together', () => {
   const p = page()
-  expectPaint(p, 'fresh', false)
+  expectPaint(p, false)
   p.click('theme-toggle') // light -> dark
-  expectPaint(p, 'fresh', true)
+  expectPaint(p, true)
   p.click('palette-toggle')
-  expectPaint(p, 'ink', true)
+  expectPaint(p, true)
   p.click('theme-toggle') // dark -> light
-  expectPaint(p, 'ink', false)
+  expectPaint(p, false)
 })
 
 test('controls remain usable without localStorage and honor configured starting mode', () => {
   const p = page({ defaultTheme: 'dark', blockedStorage: true })
-  expectPaint(p, 'fresh', true)
+  expectPaint(p, true)
   p.click('theme-toggle')
   assert.equal(p.root.dataset.theme, 'light')
-  expectPaint(p, 'fresh', false)
-  p.click('palette-toggle')
-  expectPaint(p, 'ink', false)
+  expectPaint(p, false)
 })
 
-test('saved preferences survive reload and invalid stored values use defaults', () => {
+test('saved theme survives reload and invalid stored values use defaults', () => {
   const stored = {}
   const p = page({ stored })
-  p.click('palette-toggle')
   p.click('theme-toggle')
-  expectPaint(page({ stored }), 'ink', true)
-  expectPaint(
-    page({ stored: { 'ink-theme': 'invalid', 'ink-palette': 'invalid' } }),
-    'fresh',
-    false
-  )
+  expectPaint(page({ stored }), true)
+  expectPaint(page({ stored: { 'ink-theme': 'invalid' } }), false)
 })

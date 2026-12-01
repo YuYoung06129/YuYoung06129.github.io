@@ -24,13 +24,9 @@ function isActive(link: string): boolean {
     <!-- Brand -->
     <a
       href={withBase('/')}
-      class="group flex items-center gap-2"
+      class="flex items-center"
       aria-label={config.site.title}
     >
-      <span
-        class="i-lucide-feather text-lg text-accent transition-transform duration-300 group-hover:-rotate-12"
-        aria-hidden="true"
-      ></span>
       <span class="font-serif text-lg font-semibold tracking-wide">
         {config.site.title}
       </span>
@@ -62,17 +58,6 @@ function isActive(link: string): boolean {
           <span class="i-lucide-search size-5" aria-hidden="true" />
         </a>
       )}
-
-      <button
-        id="palette-toggle"
-        type="button"
-        class="icon-btn"
-        aria-label="Switch palette (ink / fresh)"
-        title="Switch palette"
-      >
-        <span class="i-lucide-feather icon-ink size-5" aria-hidden="true"></span>
-        <span class="i-lucide-leaf icon-fresh hidden size-5" aria-hidden="true"></span>
-      </button>
 
       <button
         id="theme-toggle"
@@ -174,13 +159,6 @@ function isActive(link: string): boolean {
     display: inline-block;
   }
 
-  /* Palette icons: feather (ink) by default, leaf (fresh) when active */
-  :global(html[data-palette='fresh']) #palette-toggle .icon-ink {
-    display: none;
-  }
-  :global(html[data-palette='fresh']) #palette-toggle .icon-fresh {
-    display: inline-block;
-  }
 </style>
 
 <script>

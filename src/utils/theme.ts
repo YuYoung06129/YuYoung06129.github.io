@@ -1,14 +1,11 @@
-/** Built-in color palettes (warm "ink" and fresh "mint").
- *  Hex values are the exact conversion of the `--paper` tokens in
- *  `src/assets/styles/tokens.css` (kept in sync manually). */
+/** Browser chrome colors for the fixed ink palette. Keep these in sync with
+ *  the `--paper` tokens in `src/assets/styles/tokens.css`. */
 export const THEME_COLORS = {
-  ink: { light: '#faf8f5', dark: '#181511' },
-  fresh: { light: '#f5f7fa', dark: '#11161d' }
+  light: '#faf8f5',
+  dark: '#181511'
 } as const
 
-export type Palette = keyof typeof THEME_COLORS
-
-/** Browser chrome color (theme-color meta) for a palette + mode. */
-export function themeColorHex(palette: Palette, dark: boolean): string {
-  return THEME_COLORS[palette][dark ? 'dark' : 'light']
+/** Browser chrome color (theme-color meta) for the current mode. */
+export function themeColorHex(dark: boolean): string {
+  return THEME_COLORS[dark ? 'dark' : 'light']
 }

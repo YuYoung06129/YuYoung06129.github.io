@@ -75,8 +75,6 @@ export interface Config {
     ogImage: string
     /** Founding year of the blog — used by the console easter egg */
     since: number
-    /** Default color palette for first-time visitors: 'ink' (warm) | 'fresh' (mint) */
-    palette: 'ink' | 'fresh'
     /** Default theme for first-time visitors */
     theme: 'light' | 'dark'
     /** e.g. " · " */
@@ -133,7 +131,6 @@ export const config: Config = {
     avatar: '/avatar.jpg',
     ogImage: '/favicon.svg',
     since: 2025,
-    palette: 'ink',
     theme: 'light',
     titleDelimiter: ' · ',
   },

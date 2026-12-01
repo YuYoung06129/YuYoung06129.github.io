@@ -21,7 +21,7 @@ body {
   outline-offset: 2px;
 }
 
-/* Soft aurora at the top of every page — palette-aware via tokens */
+/* Soft aurora at the top of every page — light/dark-aware via tokens */
 #ambient {
   position: absolute;
   inset-inline: 0;
@@ -87,253 +87,131 @@ html.theme-switching *::after {
   background-color: hsl(var(--accent) / 0.5);
 }
 
-/* ============================================================
-   Shiki code blocks — ported from astro-theme-pure, the exact look
-   of ink.willimt.com. The structure is built at build time by the
-   Shiki transformers: `div.astro-code > pre > code` with sticky line
-   numbers, optional title, language label, copy button, collapse,
-   and diff/highlight notations. Font sizing comes from the prose
-   typography preset, exactly like the original theme.
-   ============================================================ */
-
+/* ---- Code blocks: compact macOS Terminal-inspired windows ---- */
 .astro-code {
-  margin-block: 1.25rem;
-  border-radius: calc(var(--radius) * 1.5);
-  background-color: hsl(var(--wash) / var(--un-bg-opacity, 1)) !important;
-  display: flex;
-  flex-direction: column;
-
-  /* Code container */
-  & pre {
-    margin: 0;
-    padding-top: 0.85rem;
-    padding-bottom: 0.85rem;
-    padding-inline: 0;
-    background: none;
-    overflow-x: auto;
-    & code {
-      display: block;
-      width: fit-content;
-      min-width: 100%;
-      min-height: 1.5rem;
-      counter-reset: step;
-      counter-increment: step 0;
-      /* Number gutter strip */
-      &::before {
-        position: absolute;
-        inset-inline-start: 0;
-        width: 2.75rem;
-        top: 0.8571429em;
-        bottom: 0;
-        content: '';
-        display: block;
-        background-color: hsl(var(--wash) / var(--un-bg-opacity, 1));
-        z-index: 1;
-      }
-      & .line {
-        padding-inline-end: 3rem;
-        &::before {
-          position: sticky;
-          content: counter(step);
-          counter-increment: step;
-          color: hsl(var(--ink-soft) / 0.6);
-          background-color: hsl(var(--wash) / var(--un-bg-opacity, 1));
-          inset-inline-start: 0;
-          justify-content: end;
-          display: inline-flex;
-          width: 2rem;
-          padding-inline-end: 0.75rem;
-          box-sizing: content-box;
-          z-index: 2;
-        }
-        &:last-child:empty,
-        &:last-child:has(> span:empty:only-child) {
-          display: none;
-        }
-      }
-    }
-  }
+  position: relative;
+  margin-block: 1.5rem;
+  overflow: hidden;
+  border: 1px solid #d8d4ce;
+  border-radius: 0.65rem;
+  background-color: #fdfcfb !important;
+  color: #24292e;
+  box-shadow: 0 2px 9px rgb(35 28 21 / 5%);
 }
+
+.astro-code::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2.25rem;
+  border-bottom: 1px solid #dedad5;
+  background: #f1efec;
+  pointer-events: none;
+}
+
+.astro-code::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.78rem;
+  inset-inline-start: 0.9rem;
+  width: 0.68rem;
+  height: 0.68rem;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: 1.12rem 0 #febc2e, 2.24rem 0 #28c840;
+  pointer-events: none;
+}
+
+.astro-code > pre {
+  margin: 0;
+  padding: 3.1rem 0 0.95rem;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.astro-code pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.astro-code pre .line {
+  display: block;
+  min-height: 1.65em;
+  padding-inline: 1rem;
+}
+
+.astro-code pre .line:last-child:empty,
+.astro-code pre .line:last-child:has(> span:empty:only-child) {
+  display: none;
+}
+
 html.dark .astro-code pre span {
   color: var(--shiki-dark) !important;
 }
 
-/* Title (from ```lang title="..." ) */
-.astro-code {
-  &:has(code) {
-    position: relative;
-  }
-  &:has(div.title) {
-    padding-top: 2rem;
-    & code::before {
-      top: calc(2rem + 0.8571429em);
-    }
-  }
-  & .title {
-    position: absolute;
-    top: 0;
-    left: 0;
-    margin: 0.5rem;
-    z-index: 3;
-    font-size: 0.875rem;
-    color: hsl(var(--ink-soft) / 1);
-    padding: 0.25rem 0.75rem;
-    border: 1px solid hsl(var(--line) / 1);
-    border-radius: 0.5rem;
-    background-color: hsl(var(--card) / 1);
-  }
+.astro-code .title {
+  position: absolute;
+  inset-block-start: 0.53rem;
+  inset-inline: 5rem;
+  overflow: hidden;
+  color: hsl(var(--ink-soft) / 1);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-  /* Language */
-  & .language {
-    transition: opacity 0.3s;
-    position: absolute;
-    top: 0.75rem;
-    right: 0;
-    font-size: 0.875rem;
-    color: hsl(var(--ink-soft) / 1);
-    background-color: hsl(var(--wash) / 1);
-    padding-inline: 0.25rem 0.75rem;
-  }
+.astro-code button.copy {
+  position: absolute;
+  inset-block-start: 0.38rem;
+  inset-inline-end: 0.75rem;
+  padding: 0.25rem 0.4rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: hsl(var(--ink-soft) / 1);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
 
-  /* Copy */
-  & button.copy {
-    transition: opacity 0.3s;
-    opacity: 0;
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    user-select: none;
-    cursor: pointer;
-    color: hsl(var(--ink-soft) / 1);
-    background-color: hsl(var(--card) / 1);
-    border: 1px solid hsl(var(--line) / 1);
-    border-radius: 0.5rem;
-    padding: 0.25rem;
-    box-sizing: content-box;
-    & svg {
-      display: block;
-      width: 1.25rem;
-      height: 1.25rem;
-    }
-    & .hidden {
-      display: none;
-    }
-    & .success::before {
-      content: 'Copied!';
-      position: absolute;
-      right: 100%;
-      top: 0;
-      bottom: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 0.75rem;
-      padding: 0.5rem;
-      margin-right: 0.5rem;
-      border-radius: 0.25rem;
-      color: hsl(var(--ink-soft) / 1);
-      background-color: hsl(var(--card) / 1);
-      border: 1px solid hsl(var(--line) / 1);
-    }
-    &.copied {
-      & .success {
-        display: block;
-      }
-      & .ready {
-        display: none;
-      }
-    }
-  }
-  &:hover,
-  &:focus-within {
-    & button.copy {
-      opacity: 1;
-    }
-    & .language {
-      opacity: 0;
-    }
-  }
+.astro-code button.copy:hover {
+  color: hsl(var(--accent) / 1);
+}
 
-  /* Highlighted & diffs */
-  & .highlighted,
-  & .diff {
-    min-width: 100%;
-    display: inline-block;
-  }
-  & .highlighted,
-  & .highlighted::before {
-    background-color: rgba(149, 166, 183, 0.32) !important;
-  }
-  & .diff {
-    &.remove {
-      background-color: rgba(244, 63, 94, 0.16);
-      &::before {
-        background-color: rgba(244, 63, 94, 0.16);
-        content: '-';
-      }
-    }
-    &.add {
-      background-color: rgba(16, 185, 129, 0.16);
-      &::before {
-        background-color: rgba(16, 185, 129, 0.16);
-        content: '+';
-      }
-    }
-  }
+html.dark .astro-code {
+  border-color: #393633;
+  background-color: #1c1b1a !important;
+  color: #e1e4e8;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 15%);
+}
 
-  /* Collapse */
-  & .collapse-toggle {
-    z-index: 3;
-    padding: 0.25rem;
-    user-select: none;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    column-gap: 0.3rem;
-    box-sizing: border-box;
-    margin: 0;
-    cursor: pointer;
-    color: hsl(var(--ink-soft) / 1);
-    background-color: hsl(var(--card) / 1);
-    border-top: 1px solid hsl(var(--line) / 1);
-    & svg {
-      width: 1.25rem;
-      height: 1.25rem;
-      transition: transform 0.2s ease;
-      transform: rotate(180deg);
-    }
-    & .desc::before {
-      content: 'Collapse';
-    }
-  }
-  &.collapsed {
-    & pre {
-      max-height: 15rem;
-      overflow: hidden;
-    }
-    & .collapse-toggle {
-      margin: 0.5rem;
-      border: 1px solid hsl(var(--line) / 1);
-      border-radius: 0.5rem;
-      & .desc::before {
-        content: 'Show all';
-      }
-      & svg {
-        transform: rotate(0deg);
-      }
-    }
-    & .collapse-fade {
-      z-index: 2;
-      user-select: none;
-      pointer-events: none;
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 8rem;
-      background: linear-gradient(to bottom, transparent 0%, hsl(var(--wash) / 1) 60%);
-    }
-  }
+html.dark .astro-code::before {
+  border-bottom-color: #393633;
+  background: #292725;
+}
+
+.astro-code .highlighted {
+  background-color: hsl(var(--wash) / 0.65);
+}
+
+.astro-code .diff.add {
+  background-color: hsl(150 45% 45% / 0.13);
+}
+
+.astro-code .diff.remove {
+  background-color: hsl(0 55% 50% / 0.13);
 }
 
 /* ---- Misc ---- */
@@ -371,10 +249,7 @@ mark {
   #reading-progress,
   .toc,
   .toc-mobile,
-  .code-copy,
-  .code-lang,
-  .collapse-toggle,
-  .collapse-fade {
+  .astro-code button.copy {
     display: none !important;
   }
   body {
@@ -394,6 +269,13 @@ mark {
     box-shadow: none;
     border-color: #ccc;
     background-color: #f7f7f7 !important;
+  }
+  .astro-code::before,
+  .astro-code::after {
+    display: none;
+  }
+  .astro-code > pre {
+    padding-top: 0.9rem;
   }
   .astro-code code {
     white-space: pre-wrap;

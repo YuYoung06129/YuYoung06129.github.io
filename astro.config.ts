@@ -9,11 +9,9 @@ import { unified } from '@astrojs/markdown-remark'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
 
-// Shiki code-block pipeline (ported from astro-theme-pure)
+// Shiki code-block pipeline
 import {
-  addCollapse,
   addCopyButton,
-  addLanguage,
   addTitle,
   updateStyle,
 } from './src/plugins/shiki-custom-transformers.ts'
@@ -75,17 +73,13 @@ export default defineConfig({
         transformerNotationHighlight(),
         // @ts-ignore
         transformerRemoveNotationEscape(),
-        // Structure & controls
+        // Minimal structure and controls
         // @ts-ignore
         updateStyle(),
         // @ts-ignore
         addTitle(),
         // @ts-ignore
-        addLanguage(),
-        // @ts-ignore
-        addCopyButton(2000, base), // timeout in ms
-        // @ts-ignore
-        addCollapse(15, base), // max lines that needs to collapse
+        addCopyButton(2000), // timeout in ms
       ],
     },
   },

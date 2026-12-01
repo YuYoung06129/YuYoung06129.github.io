@@ -1,15 +1,6 @@
-// Ported from astro-theme-pure (Apache-2.0): build-time Shiki transformers
-// that give code blocks titles, language labels, copy buttons and collapse —
-// the exact look of ink.willimt.com. The box styling lives in global.css.
+// Build-time Shiki transformers for the blog's minimal code blocks.
 import { h } from 'hastscript'
 import type { ShikiTransformer } from 'shiki'
-
-// The icon sprite lives in `public/icons/code.svg`. It is prefixed with the
-// Astro `base` (passed in from `astro.config.ts`) so the copy/collapse button
-// icons keep working when the site is served from a sub-path (e.g. a GitHub
-// Pages project URL like `/astro-theme-ink/`).
-const iconUrl = (base: string, id: string): string =>
-  `${base.replace(/\/+$/, '')}/icons/code.svg#${id}`
 
 function parseMetaString(str = '') {
   return Object.fromEntries(
@@ -51,9 +42,7 @@ export const addTitle = (): ShikiTransformer => {
 
       const div = h(
         'div',
-        {
-          class: 'title text-sm text-muted-foreground px-3 py-1 rounded-lg border'
-        },
+        { class: 'title' },
         meta.title.toString()
       )
       node.children.unshift(div)
@@ -61,23 +50,8 @@ export const addTitle = (): ShikiTransformer => {
   }
 }
 
-// Add a language tag to the code block
-export const addLanguage = (): ShikiTransformer => {
-  return {
-    name: 'shiki-transformer-add-language',
-    pre(node) {
-      const span = h(
-        'span',
-        { class: 'language ps-1 pe-3 text-sm bg-muted text-muted-foreground' },
-        this.options.lang
-      )
-      node.children.push(span)
-    }
-  }
-}
-
-// Add a copy button to the code block
-export const addCopyButton = (timeout?: number, base = ''): ShikiTransformer => {
+// A text button avoids relying on an external icon sprite.
+export const addCopyButton = (timeout?: number): ShikiTransformer => {
   const toggleMs = timeout || 2000
   return {
     name: 'shiki-transformer-copy-button',
@@ -85,60 +59,27 @@ export const addCopyButton = (timeout?: number, base = ''): ShikiTransformer => 
       const button = h(
         'button',
         {
-          class: 'copy text-muted-foreground p-1 box-content border rounded-lg bg-card',
+          class: 'copy',
+          type: 'button',
           'aria-label': 'Copy code',
           'data-code': this.source,
           onclick: `
-          navigator.clipboard.writeText(this.dataset.code);
-          this.classList.add('copied');
-          setTimeout(() => this.classList.remove('copied'), ${toggleMs})
+          navigator.clipboard.writeText(this.dataset.code).then(() => {
+            this.textContent = 'Copied';
+            this.setAttribute('aria-label', 'Code copied');
+            setTimeout(() => {
+              this.textContent = 'Copy';
+              this.setAttribute('aria-label', 'Copy code');
+            }, ${toggleMs});
+          }).catch(() => {
+            this.textContent = 'Copy failed';
+            setTimeout(() => { this.textContent = 'Copy'; }, ${toggleMs});
+          });
         `
         },
-        [
-          h('div', { class: 'ready' }, [
-            h('svg', { class: 'size-5' }, [
-              h('use', { href: iconUrl(base, 'mingcute-clipboard-line') })
-            ])
-          ]),
-          h('div', { class: 'success hidden' }, [
-            h('svg', { class: 'size-5' }, [
-              h('use', { href: iconUrl(base, 'mingcute-file-check-line') })
-            ])
-          ])
-        ]
+        'Copy'
       )
       node.children.push(button)
-    }
-  }
-}
-
-// Collapse long code blocks (> displayLineCount lines)
-export const addCollapse = (displayLineCount?: number, base = ''): ShikiTransformer => {
-  const line = displayLineCount || 15
-  return {
-    name: 'shiki-transformer-add-collapse',
-    pre(node) {
-      if (this.lines.length <= line) return
-      node.properties = {
-        ...node.properties,
-        class: `${(node.properties?.class as string) || ''} collapsed`
-      }
-      const collapse = h(
-        'button',
-        {
-          class: 'collapse-toggle bg-card text-muted-foreground rounded-lg m-2',
-          'aria-label': 'Toggle collapse code block',
-          onclick: "this.parentElement.classList.toggle('collapsed')"
-        },
-        [
-          h('svg', { class: 'size-5' }, [
-            h('use', { href: iconUrl(base, 'mingcute-arrow-down-line') })
-          ]),
-          h('span', { class: 'desc' }, ' code')
-        ]
-      )
-      node.children.push(collapse)
-      node.children.push(h('div', { class: 'collapse-fade' }))
     }
   }
 }

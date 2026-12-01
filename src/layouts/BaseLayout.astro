@@ -50,12 +50,9 @@ const ogUrl = new URL(withBase(ogImage), Astro.site ?? 'https://example.com')
 <html
   lang={locale}
   class="scroll-smooth"
-  data-bg-ink-light={THEME_COLORS.ink.light}
-  data-bg-ink-dark={THEME_COLORS.ink.dark}
-  data-bg-fresh-light={THEME_COLORS.fresh.light}
-  data-bg-fresh-dark={THEME_COLORS.fresh.dark}
+  data-bg-light={THEME_COLORS.light}
+  data-bg-dark={THEME_COLORS.dark}
   data-default-theme={config.site.theme}
-  data-default-palette={config.site.palette}
 >
   <head>
     <meta charset="utf-8" />
@@ -65,7 +62,7 @@ const ogUrl = new URL(withBase(ogImage), Astro.site ?? 'https://example.com')
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href={withBase(config.site.favicon)} sizes="any" />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content={themeColorHex(config.site.palette, false)} />
+    <meta name="theme-color" content={themeColorHex(false)} />
     {stylesheets.map((href) => (
       <link rel="stylesheet" href={href} />
     ))}
@@ -86,7 +83,7 @@ const ogUrl = new URL(withBase(ogImage), Astro.site ?? 'https://example.com')
       <meta property="article:modified_time" content={modifiedDate.toISOString()} />
     )}
 
-    <!-- Theme + palette controller: first paint and toggle clicks -->
+    <!-- Light/dark controller: first paint and toggle clicks -->
     <script is:inline set:html={themeScript} />
   </head>
 
