@@ -43,7 +43,7 @@ export function getPostRawMarkdown(postId: string): string {
  *  Note: Astro ≥5.18 no longer provides `remarkPluginFrontmatter.minutesRead`,
  *  so we compute it ourselves. */
 export function getPostReadingTime(post: Post): number {
-  return readingTime(stripMarkdown(getPostRawMarkdown(post.id)))
+  return post.data.readingMinutes ?? readingTime(stripMarkdown(getPostRawMarkdown(post.id)))
 }
 
 /** All published posts (drafts excluded). */

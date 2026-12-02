@@ -53,6 +53,10 @@ export default defineConfig({
     // Keep the unified pipeline for math, image attributes, site links and content detection.
     processor: unified({
       remarkPlugins: [remarkMath],
+      remarkRehype: {
+        footnoteLabel: '참고 자료',
+        footnoteLabelTagName: 'span',
+      },
       rehypePlugins: [
         rehypeImageAttributes,
         [rehypeBaseLinks, base],

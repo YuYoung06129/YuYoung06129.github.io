@@ -139,12 +139,14 @@ html.theme-switching *::after {
   font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.65;
+  white-space: normal;
 }
 
 .astro-code pre .line {
   display: block;
   min-height: 1.65em;
   padding-inline: 1rem;
+  white-space: pre;
 }
 
 .astro-code pre .line:last-child:empty,
@@ -232,6 +234,14 @@ hr {
   margin-inline: auto;
 }
 
+.prose .footnotes a {
+  overflow-wrap: anywhere;
+}
+
+.prose .footnotes [data-footnote-backref] {
+  display: none;
+}
+
 /* Search highlight */
 mark {
   background-color: hsl(var(--accent) / 0.18);
@@ -278,6 +288,10 @@ mark {
     padding-top: 0.9rem;
   }
   .astro-code code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .astro-code pre .line {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }

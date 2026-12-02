@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="408" viewBox="0 0 960 408" role="img" aria-labelledby="object-shapes-title object-shapes-desc" id="object-shapes-root">
+      <title id="object-shapes-title">속성 추가 순서와 Map</title>
+      <desc id="object-shapes-desc">a와 b는 name 다음 age 순서로 속성을 추가하고 Map 1을 공유한다. c는 age 다음 name 순서로 추가하고 Map 2를 쓴다.</desc>
+  <defs>
+      <style>#object-shapes-root .diagram-container { max-width:960px;overflow-x:auto }
+      @media (prefers-color-scheme: dark) {
+#object-shapes-root [fill="#faf8f5"] { fill: #181511; }
+      #object-shapes-root [fill="#26211d"] { fill: #f1ede4; }
+      #object-shapes-root [fill="#645c54"] { fill: #b1aba0; }
+      #object-shapes-root [fill="#a4623d"] { fill: #e8a973; }
+      #object-shapes-root [stroke="#645c54"] { stroke: #b1aba0; }
+      #object-shapes-root [stroke="#e2ddd4"] { stroke: #38332e; }
+}</style>
+  </defs>
+      <rect width="960" height="408" fill="#faf8f5"/>
+      <text x="48" y="42" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="23" font-weight="600" fill="#26211d">JS Object</text>
+      <text x="530" y="42" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="23" font-weight="600" fill="#26211d">최종 Map</text>
+
+      <text x="48" y="89" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="18" fill="#645c54">a, b</text>
+      <rect x="48" y="101" width="300" height="112" fill="none" stroke="#645c54" stroke-width="1.5"/>
+      <line x1="48" y1="157" x2="348" y2="157" stroke="#e2ddd4" stroke-width="1"/>
+      <text x="68" y="138" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="20" fill="#26211d">name</text>
+      <text x="68" y="194" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="20" fill="#26211d">age</text>
+
+      <path d="M365 157 H503 M495 150 L503 157 L495 164" fill="none" stroke="#645c54" stroke-width="1.6"/>
+      <text x="530" y="89" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="18" font-weight="600" fill="#a4623d">Map 1</text>
+      <rect x="530" y="101" width="382" height="112" fill="none" stroke="#645c54" stroke-width="1.5"/>
+      <line x1="530" y1="157" x2="912" y2="157" stroke="#e2ddd4" stroke-width="1"/>
+      <text x="550" y="138" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="20" fill="#26211d">1   name</text>
+      <text x="550" y="194" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="20" fill="#26211d">2   age</text>
+
+      <line x1="48" y1="243" x2="912" y2="243" stroke="#e2ddd4" stroke-width="1"/>
+
+      <text x="48" y="286" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="18" fill="#645c54">c</text>
+      <rect x="48" y="298" width="300" height="96" fill="none" stroke="#645c54" stroke-width="1.5"/>
+      <line x1="48" y1="346" x2="348" y2="346" stroke="#e2ddd4" stroke-width="1"/>
+      <text x="68" y="331" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="20" fill="#26211d">age</text>
+      <text x="68" y="379" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="20" fill="#26211d">name</text>
+
+      <path d="M365 346 H503 M495 339 L503 346 L495 353" fill="none" stroke="#645c54" stroke-width="1.6"/>
+      <text x="530" y="286" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="18" font-weight="600" fill="#a4623d">Map 2</text>
+      <rect x="530" y="298" width="382" height="96" fill="none" stroke="#645c54" stroke-width="1.5"/>
+      <line x1="530" y1="346" x2="912" y2="346" stroke="#e2ddd4" stroke-width="1"/>
+      <text x="550" y="331" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="20" fill="#26211d">1   age</text>
+      <text x="550" y="379" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="20" fill="#26211d">2   name</text>
+    </svg>

@@ -4,6 +4,9 @@ dist/
 # generated types
 .astro/
 
+# local writing-skill working files
+_workspace/
+
 # dependencies
 node_modules/
 

@@ -18,6 +18,7 @@ const blog = defineCollection({
       /** Short summary shown in lists and meta description */
       description: z.string().max(200),
       publishDate: z.coerce.date(),
+      readingMinutes: z.number().int().positive().optional(),
       updatedDate: z.coerce.date().optional(),
       tags: z.array(z.string()).default([]).transform(dedupeTags),
       /** Post language tag, e.g. '中文' / 'English'. Kept in data for
