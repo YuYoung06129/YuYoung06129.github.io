@@ -1,11 +1,10 @@
 ---
 title: 'What is V8?'
 description: 'JavaScript 코드가 V8에서 Bytecode와 기계어로 실행되는 과정, 객체와 배열의 내부 표현, GC를 살펴봅니다.'
-publishDate: 2026-12-01
+publishDate: 2026-12-02
 readingMinutes: 15
 tags: [javascript, v8, security]
 language: 한국어
-draft: true
 comment: false
 ---
 

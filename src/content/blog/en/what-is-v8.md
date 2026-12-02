@@ -1,11 +1,10 @@
 ---
 title: 'What is V8?'
 description: 'How V8 turns JavaScript into Bytecode and machine code, represents objects and arrays, and manages memory.'
-publishDate: 2026-12-01
+publishDate: 2026-12-02
 readingMinutes: 15
 tags: [javascript, v8, security]
 language: English
-draft: true
 comment: false
 ---
 
