@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="378" viewBox="0 0 960 378" role="img" aria-labelledby="arraybuffer-fields-title arraybuffer-fields-desc">
+  <title id="arraybuffer-fields-title">Different pointer paths for JSArrayBuffer fields</title>
+  <desc id="arraybuffer-fields-desc">For a separate backing store, the JSArrayBuffer backing_store field uses a sandboxed pointer to buffer data inside the sandbox. When present, the extension field uses an External Pointer Table handle to reach an ArrayBufferExtension outside the sandbox. The two fields follow different pointer paths.</desc>
+  <style>
+    .paper{fill:#faf8f5}.ink{fill:#26211d}.muted{fill:#645c54}.accent{fill:#a4623d}
+    .rule{stroke:#b8aea2}.soft-rule{stroke:#ded7ce}.accent-rule{stroke:#a4623d}
+    .mono{font-family:ui-monospace,"Cascadia Code",Consolas,"Liberation Mono",monospace}
+    text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Noto Sans CJK KR",sans-serif}
+    @media(prefers-color-scheme:dark){
+      .paper{fill:#181511}.ink{fill:#f1ede4}.muted{fill:#b1aba0}.accent{fill:#e8a973}
+      .rule{stroke:#82776d}.soft-rule{stroke:#38332e}.accent-rule{stroke:#e8a973}
+    }
+  </style>
+  <rect class="paper" width="960" height="378"/>
+  <text class="muted" x="48" y="42" font-size="16">With a separate backing store</text>
+  <rect x="48" y="61" width="864" height="188" rx="6" class="rule" fill="none" stroke-width="1.7"/>
+  <text class="ink" x="68" y="92" font-size="18" font-weight="600">Inside V8 Sandbox</text>
+  <rect x="70" y="113" width="300" height="108" rx="5" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink mono" x="87" y="146" font-size="19" font-weight="600">JSArrayBuffer</text>
+  <line x1="87" y1="157" x2="353" y2="157" class="soft-rule" stroke-width="1"/>
+  <text class="ink mono" x="88" y="181" font-size="16">backing_store</text>
+  <text class="ink mono" x="88" y="205" font-size="16">extension</text>
+  <path d="M370 179 H560 M552 173 L560 179 L552 185" class="rule" fill="none" stroke-width="2"/>
+  <text class="muted" x="386" y="160" font-size="15">Sandboxed Pointer</text>
+  <rect x="560" y="128" width="312" height="86" rx="5" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="580" y="164" font-size="20">Backing store in sandbox</text>
+  <text class="muted" x="580" y="193" font-size="16">Address of buffer data</text>
+  <path d="M370 205 H404 V316 H453 M445 310 L453 316 L445 322" class="accent-rule" fill="none" stroke-width="2"/>
+  <text class="muted" x="48" y="279" font-size="17">Outside sandbox</text>
+  <line x1="48" y1="289" x2="912" y2="289" class="rule" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <text class="accent" x="277" y="349" font-size="15">extension handle</text>
+  <rect x="453" y="300" width="194" height="57" rx="5" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="473" y="335" font-size="19">EPT entry</text>
+  <path d="M647 328 H682 M674 322 L682 328 L674 334" class="rule" fill="none" stroke-width="2"/>
+  <rect x="682" y="300" width="230" height="57" rx="5" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink mono" x="695" y="335" font-size="16">ArrayBufferExtension</text>
+</svg>

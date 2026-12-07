@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="406" viewBox="0 0 960 406" role="img" aria-labelledby="elements-kind-title elements-kind-desc" id="elements-kind-root">
+  <title id="elements-kind-title">ElementsKind as array values change</title>
+  <desc id="elements-kind-desc">Adding a floating-point value, an object, then a hole changes the array ElementsKind in order.</desc>
+  <style>
+    .paper { fill: #faf8f5; }
+    .ink { fill: #26211d; }
+    .muted { fill: #645c54; }
+    .accent { fill: #a4623d; }
+    .rule { stroke: #b8aea2; }
+    .soft-rule { stroke: #ded7ce; }
+    .accent-rule { stroke: #a4623d; }
+    .rule, .soft-rule, .accent-rule { fill: none; stroke-linecap: square; stroke-linejoin: miter; }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+    text.mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #181511; }
+      .ink { fill: #f1ede4; }
+      .muted { fill: #b1aba0; }
+      .accent { fill: #e8a973; }
+      .rule { stroke: #82776d; }
+      .soft-rule { stroke: #38332e; }
+      .accent-rule { stroke: #e8a973; }
+    }
+  </style>
+  <rect class="paper" x="0" y="0" width="960" height="406"/>
+  <text x="48" y="46" font-size="17" class="muted" font-weight="600">VALUE CHANGE</text>
+<text x="512" y="46" font-size="17" class="muted" font-weight="600">ElementsKind</text>
+<line x1="48" y1="62" x2="912" y2="62" class="rule" stroke-width="1"/>
+<line x1="80" y1="102" x2="80" y2="340" class="soft-rule" stroke-width="2"/>
+<circle cx="80" cy="114" r="4" class="ink"/>
+<text x="130" y="121" font-size="21" class="ink mono">[1, 2, 3]</text>
+<text x="512" y="121" font-size="20" class="ink mono">PACKED_SMI_ELEMENTS</text>
+<line x1="130" y1="144" x2="912" y2="144" class="soft-rule" stroke-width="1"/>
+<circle cx="80" cy="191" r="4" class="ink"/>
+<text x="130" y="198" font-size="21" class="ink mono">+ 4.5</text>
+<text x="512" y="198" font-size="20" class="ink mono">PACKED_DOUBLE_ELEMENTS</text>
+<line x1="130" y1="221" x2="912" y2="221" class="soft-rule" stroke-width="1"/>
+<circle cx="80" cy="268" r="4" class="ink"/>
+<text x="130" y="275" font-size="21" class="ink mono">+ { n: 6 }</text>
+<text x="512" y="275" font-size="20" class="ink mono">PACKED_ELEMENTS</text>
+<line x1="130" y1="298" x2="912" y2="298" class="soft-rule" stroke-width="1"/>
+<circle cx="80" cy="345" r="4" class="accent"/>
+<text x="130" y="352" font-size="21" class="ink mono">values[10] = 7</text>
+<text x="512" y="352" font-size="20" class="accent mono" font-weight="600">HOLEY_ELEMENTS</text>
+<line x1="48" y1="380" x2="912" y2="380" class="rule" stroke-width="1"/>
+</svg>

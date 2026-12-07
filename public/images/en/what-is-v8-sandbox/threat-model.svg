@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="278" viewBox="0 0 960 278" role="img" aria-labelledby="threat-model-title threat-model-desc">
+  <title id="threat-model-title">V8 Sandbox threat model and protection goal</title>
+  <desc id="threat-model-desc">The model assumes an attacker can read and write memory inside the V8 Sandbox and corrupt its objects. The goal is to prevent that corruption from reaching other memory in the same process. Reads outside the sandbox are not necessarily blocked.</desc>
+  <style>
+    .paper { fill: #faf8f5; }
+    .ink { fill: #26211d; }
+    .muted { fill: #645c54; }
+    .accent { fill: #a4623d; }
+    .box { fill: none; stroke: #a79c92; stroke-width: 2; }
+    .boundary { stroke: #a4623d; stroke-width: 2; }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #181511; }
+      .ink { fill: #f1ede4; }
+      .muted { fill: #b1aba0; }
+      .accent { fill: #e8a973; }
+      .box { stroke: #8f8379; }
+      .boundary { stroke: #e8a973; }
+    }
+  </style>
+  <rect class="paper" width="960" height="278"/>
+
+  <text class="muted" x="48" y="43" font-size="17">Assumed attacker access</text>
+  <text class="accent" x="525" y="43" font-size="17" text-anchor="middle">Boundary</text>
+  <text class="muted" x="600" y="43" font-size="17">Protection goal</text>
+  <rect class="box" x="48" y="64" width="400" height="154"/>
+  <rect class="box" x="600" y="64" width="312" height="154"/>
+  <line class="boundary" x1="525" y1="64" x2="525" y2="218"/>
+
+  <text class="ink" x="70" y="102" font-size="22" font-weight="600">Inside V8 Sandbox</text>
+  <text class="ink" x="70" y="148" font-size="19">Arbitrary reads and writes</text>
+  <text class="muted" x="70" y="184" font-size="17">Objects and fields may be corrupted</text>
+  <text class="ink" x="622" y="102" font-size="22" font-weight="600">Outside sandbox</text>
+  <text class="ink" x="622" y="148" font-size="17">Other memory in same process</text>
+  <text class="accent" x="622" y="184" font-size="17">Prevent memory corruption</text>
+
+  <text class="muted" x="48" y="258" font-size="15">Out-of-sandbox reads are not necessarily blocked</text>
+</svg>

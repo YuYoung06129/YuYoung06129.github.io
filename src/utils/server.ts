@@ -46,10 +46,19 @@ export function getPostReadingTime(post: Post): number {
   return post.data.readingMinutes ?? readingTime(stripMarkdown(getPostRawMarkdown(post.id)))
 }
 
-/** All published posts (drafts excluded). */
+/** Published posts. Shared English pages also show Korean-only posts. */
 export async function getBlogCollection(locale?: Locale): Promise<Post[]> {
   const posts = await getCollection('blog', ({ data }) => !data.draft)
-  return locale ? posts.filter((post) => postLocale(post.id) === locale) : posts
+  if (!locale) return posts
+
+  const localized = posts.filter((post) => postLocale(post.id) === locale)
+  if (locale !== defaultLocale) return localized
+
+  const translatedSlugs = new Set(localized.map((post) => postSlug(post.id)))
+  const untranslated = posts.filter(
+    (post) => postLocale(post.id) !== locale && !translatedSlugs.has(postSlug(post.id)),
+  )
+  return [...localized, ...untranslated]
 }
 
 /** Newest first. */

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="368" viewBox="0 0 960 368" role="img" aria-labelledby="address-space-title address-space-desc">
+  <title id="address-space-title">1TB V8 Sandbox 안에 포함된 4GB 힙</title>
+  <desc id="address-space-desc">완전 예약 데스크톱 구성에서 4GB pointer compression 힙은 1TB V8 Sandbox 안쪽에 포함된다. Sandboxed Pointer는 Sandbox 전체 범위를 표현한다. Trusted Space, 포인터 테이블, Code Space는 같은 프로세스의 Sandbox 밖에 있다. 그림의 폭은 실제 크기 비율이 아니다.</desc>
+  <style>
+    .paper{fill:#faf8f5}.ink{fill:#26211d}.muted{fill:#645c54}.accent{fill:#a4623d}
+    .rule{stroke:#b8aea2}.soft-rule{stroke:#ded7ce}
+    text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Noto Sans CJK KR",sans-serif}
+    @media(prefers-color-scheme:dark){
+      .paper{fill:#181511}.ink{fill:#f1ede4}.muted{fill:#b1aba0}.accent{fill:#e8a973}
+      .rule{stroke:#82776d}.soft-rule{stroke:#38332e}
+    }
+  </style>
+  <rect class="paper" width="960" height="368"/>
+  <text class="muted" x="48" y="40" font-size="16">완전 예약 · 기본 데스크톱 구성</text>
+  <rect x="48" y="60" width="864" height="202" class="rule" fill="none" stroke-width="1.8"/>
+  <text class="ink" x="70" y="99" font-size="24" font-weight="600">V8 Sandbox</text>
+  <text class="accent" x="263" y="99" font-size="24" font-weight="600">1TB</text>
+  <text class="muted" x="595" y="98" font-size="16">Sandboxed Pointer: 전체 범위</text>
+  <rect x="70" y="128" width="238" height="102" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="90" y="165" font-size="21" font-weight="600">4GB 힙</text>
+  <text class="muted" x="90" y="194" font-size="16">Compressed Pointer</text>
+  <text class="muted" x="90" y="218" font-size="15">JSObject · Map 등</text>
+  <line x1="330" y1="128" x2="330" y2="230" class="soft-rule" stroke-width="1.5"/>
+  <text class="ink" x="354" y="164" font-size="20" font-weight="600">그 밖의 Sandbox 내부</text>
+  <text class="muted" x="354" y="200" font-size="17">ArrayBuffer backing store 등이 놓일 수 있음</text>
+  <text class="muted" x="48" y="302" font-size="16">같은 프로세스 · Sandbox 밖</text>
+  <text class="muted" x="743" y="302" font-size="15">폭은 실제 비율 아님</text>
+  <line x1="48" y1="314" x2="912" y2="314" class="rule" stroke-width="1"/>
+  <text class="ink" x="48" y="349" font-size="18">Trusted Space</text>
+  <text class="ink" x="346" y="349" font-size="18">포인터 테이블</text>
+  <text class="ink" x="675" y="349" font-size="18">Code Space</text>
+</svg>

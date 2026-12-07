@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="253" viewBox="0 0 960 253" role="img" aria-labelledby="gc-reachability-title gc-reachability-desc" id="gc-reachability-root">
+  <title id="gc-reachability-title">References and garbage collection</title>
+  <desc id="gc-reachability-desc">After profile becomes null, its former object becomes a GC candidate if no other references remain.</desc>
+  <style>
+    .paper { fill: #faf8f5; }
+    .ink { fill: #26211d; }
+    .muted { fill: #645c54; }
+    .accent { fill: #a4623d; }
+    .rule { stroke: #b8aea2; }
+    .soft-rule { stroke: #ded7ce; }
+    .accent-rule { stroke: #a4623d; }
+    .rule, .soft-rule, .accent-rule { fill: none; stroke-linecap: square; stroke-linejoin: miter; }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+    text.mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #181511; }
+      .ink { fill: #f1ede4; }
+      .muted { fill: #b1aba0; }
+      .accent { fill: #e8a973; }
+      .rule { stroke: #82776d; }
+      .soft-rule { stroke: #38332e; }
+      .accent-rule { stroke: #e8a973; }
+    }
+  </style>
+  <rect class="paper" x="0" y="0" width="960" height="253"/>
+  <text x="48" y="46" font-size="18" class="muted" font-weight="600">BEFORE</text>
+<text x="526" y="46" font-size="18" class="muted" font-weight="600">AFTER</text>
+<line x1="48" y1="62" x2="434" y2="62" class="rule" stroke-width="1"/>
+<line x1="526" y1="62" x2="912" y2="62" class="rule" stroke-width="1"/>
+<text x="48" y="128" font-size="23" class="ink mono" font-weight="600">profile</text>
+<path d="M175 120 H255 M247 114 L255 120 L247 126" class="accent-rule" stroke-width="1.5" fill="none"/>
+<text x="279" y="128" font-size="21" class="ink mono">{ name: &#x27;Kim&#x27; }</text>
+<text x="526" y="121" font-size="22" class="ink mono" font-weight="600">profile = null</text>
+<text x="526" y="164" font-size="18" class="muted">former object</text>
+<text x="670" y="164" font-size="20" class="muted mono">{ name: &#x27;Kim&#x27; }</text>
+<line x1="526" y1="187" x2="912" y2="187" class="soft-rule" stroke-width="1"/>
+<text x="48" y="223" font-size="19" class="accent">reachable</text>
+<text x="526" y="223" font-size="18" class="muted">GC candidate if unreferenced</text>
+</svg>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="263" viewBox="0 0 960 263" role="img" aria-labelledby="type-confusion-title type-confusion-desc" id="type-confusion-root">
+  <title id="type-confusion-title">필드 표현 변경 뒤의 두 경로</title>
+  <desc id="type-confusion-desc">필드 표현이 바뀐 뒤 정상 경로는 코드를 검사하거나 무효화해 일반 경로로 돌아간다. 결함 경로에서는 이전 가정이 남아 필드를 잘못 해석할 수 있다.</desc>
+  <style>
+    .paper { fill: #faf8f5; }
+    .ink { fill: #26211d; }
+    .muted { fill: #645c54; }
+    .accent { fill: #a4623d; }
+    .rule { stroke: #b8aea2; }
+    .soft-rule { stroke: #ded7ce; }
+    .accent-rule { stroke: #a4623d; }
+    .rule, .soft-rule, .accent-rule { fill: none; stroke-linecap: square; stroke-linejoin: miter; }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+    text.mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #181511; }
+      .ink { fill: #f1ede4; }
+      .muted { fill: #b1aba0; }
+      .accent { fill: #e8a973; }
+      .rule { stroke: #82776d; }
+      .soft-rule { stroke: #38332e; }
+      .accent-rule { stroke: #e8a973; }
+    }
+  </style>
+  <rect class="paper" x="0" y="0" width="960" height="263"/>
+  <text x="48" y="75" font-size="24" class="ink" font-weight="600">필드 표현 변경</text>
+
+<path d="M250 68 H326 V218" class="rule" stroke-width="1.5" fill="none"/>
+<path d="M326 133 H364 M356 127 L364 133 L356 139" class="rule" stroke-width="1.5" fill="none"/>
+<text x="386" y="141" font-size="21" class="ink">검사 · 코드 무효화</text>
+<path d="M650 133 H690 M682 127 L690 133 L682 139" class="rule" stroke-width="1.5" fill="none"/>
+<text x="714" y="141" font-size="21" class="ink">deopt · 일반 경로</text>
+<line x1="385" y1="164" x2="912" y2="164" class="soft-rule" stroke-width="1"/>
+<path d="M326 218 H364 M356 212 L364 218 L356 224" class="accent-rule" stroke-width="1.5" fill="none"/>
+<text x="386" y="226" font-size="21" class="accent">오래된 가정 유지</text>
+<path d="M650 218 H690 M682 212 L690 218 L682 224" class="accent-rule" stroke-width="1.5" fill="none"/>
+<text x="714" y="211" font-size="21" class="ink">Tagged를</text>
+<text x="714" y="238" font-size="21" class="ink">Double로 읽음</text>
+</svg>

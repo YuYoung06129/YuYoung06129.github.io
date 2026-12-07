@@ -122,7 +122,7 @@ const messages = t(locale)
             .map(
               (item) => `
             <li class="post-row">
-              <a href="${BASE}${locale === 'ko' ? 'ko/' : ''}blog/${escapeHtml(item.slug.split('/').map(encodeURIComponent).join('/'))}" class="group block">
+              <a href="${BASE}${item.locale === 'ko' ? 'ko/' : ''}blog/${escapeHtml(item.slug.split('/').map(encodeURIComponent).join('/'))}" class="group block">
                 <h2 class="font-serif text-xl font-semibold leading-snug transition-colors group-hover:text-accent">${highlight(item.title, query)}</h2>
                 <time class="mt-2 block text-xs text-ink-soft tabular-nums">${new Date(item.date).toLocaleDateString()}</time>
                 <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-soft">${snippet(item, query)}</p>
@@ -153,7 +153,7 @@ const messages = t(locale)
         return r.json()
       })
       .then((data: SearchItem[]) => {
-        index = data.filter((item) => item.locale === locale)
+        index = data
         render(input.value)
       })
       .catch(() => {

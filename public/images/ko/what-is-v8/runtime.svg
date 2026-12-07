@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="runtime-title runtime-desc" id="runtime-root">
+  <title id="runtime-title">Chrome과 Node.js 프로세스의 V8과 호스트 API</title>
+  <desc id="runtime-desc">Chrome Renderer Process와 Node.js Process는 각각 V8 인스턴스를 가진다. DOM 및 Web API와 파일 및 네트워크 API는 V8 바깥의 호스트 기능이며, JavaScript 실행 중 호스트 API를 호출할 수 있다.</desc>
+  <style>
+    .paper { fill: #faf8f5; }
+    .ink { fill: #26211d; }
+    .muted { fill: #645c54; }
+    .accent { fill: #a4623d; }
+    .boundary { fill: none; stroke: #a79c92; stroke-width: 2; }
+    .node { fill: none; stroke: #b8aea2; stroke-width: 2; }
+    .arrow { fill: none; stroke: #645c54; stroke-width: 2.5; stroke-linecap: square; stroke-linejoin: miter; }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #181511; }
+      .ink { fill: #f1ede4; }
+      .muted { fill: #b1aba0; }
+      .accent { fill: #e8a973; }
+      .boundary { stroke: #8f8379; }
+      .node { stroke: #82776d; }
+      .arrow { stroke: #b1aba0; }
+    }
+  </style>
+  <rect class="paper" x="0" y="0" width="960" height="390"/>
+
+  <rect class="boundary" x="48" y="35" width="864" height="145"/>
+  <rect class="boundary" x="48" y="208" width="864" height="145"/>
+  <text class="ink" x="72" y="70" font-size="22" font-weight="600">Chrome Renderer Process</text>
+  <text class="ink" x="72" y="243" font-size="22" font-weight="600">Node.js Process</text>
+
+  <path class="arrow" d="M450 125 H610 M602 118 L610 125 L602 132"/>
+  <path class="arrow" d="M450 298 H610 M602 291 L610 298 L602 305"/>
+  <text class="muted" x="530" y="111" font-size="15" text-anchor="middle">API 호출</text>
+  <text class="muted" x="530" y="284" font-size="15" text-anchor="middle">API 호출</text>
+
+  <rect class="node" x="260" y="94" width="180" height="62" rx="8"/>
+  <rect class="node" x="620" y="94" width="250" height="62"/>
+  <rect class="node" x="260" y="267" width="180" height="62" rx="8"/>
+  <rect class="node" x="620" y="267" width="250" height="62"/>
+  <text class="accent" x="350" y="135" font-size="28" font-weight="600" text-anchor="middle">V8</text>
+  <text class="accent" x="350" y="308" font-size="28" font-weight="600" text-anchor="middle">V8</text>
+  <text class="ink" x="745" y="120" font-size="20" font-weight="600" text-anchor="middle">호스트 API</text>
+  <text class="muted" x="745" y="145" font-size="17" text-anchor="middle">DOM · Web API</text>
+  <text class="ink" x="745" y="293" font-size="20" font-weight="600" text-anchor="middle">호스트 API</text>
+  <text class="muted" x="745" y="318" font-size="17" text-anchor="middle">파일 · 네트워크 API</text>
+</svg>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="326" viewBox="0 0 720 326" role="img" aria-labelledby="guard-regions-title guard-regions-desc">
+  <title id="guard-regions-title">완전 예약과 부분 예약의 V8 Sandbox 주소 구성</title>
+  <desc id="guard-regions-desc">고정한 V8 커밋의 완전 예약 데스크톱 구성은 1TB Sandbox 앞에 64GB, 뒤에 288GB의 큰 외곽 guard region을 둔다. 부분 예약에서는 논리적 Sandbox의 일부만 실제로 확보하며 다른 메모리 매핑이 미예약 범위에 들어올 수 있다. 부분 예약에서도 마지막 한 페이지의 guard 예약을 시도할 수 있다. 영역 폭은 실제 크기 비율이 아니다.</desc>
+  <style>
+  .paper{fill:#faf8f5}.ink{fill:#26211d}.muted{fill:#645c54}.accent{fill:#a4623d}
+  .rule{stroke:#b8aea2}.hair{stroke:#ded7ce}.accent-rule{stroke:#a4623d}
+  .wash{fill:#f0ebe4}.stripe{fill:#e9e1d8}
+  text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Noto Sans CJK KR",sans-serif}
+  .mono{font-family:ui-monospace,"Cascadia Code",Consolas,"Liberation Mono",monospace}
+  @media(prefers-color-scheme:dark){
+    .paper{fill:#181511}.ink{fill:#f1ede4}.muted{fill:#b1aba0}.accent{fill:#e8a973}
+    .rule{stroke:#82776d}.hair{stroke:#38332e}.accent-rule{stroke:#e8a973}
+    .wash{fill:#27221d}.stripe{fill:#302820}
+  }
+</style>
+  <rect class="paper" width="720" height="326"/>
+  <text class="ink" x="38" y="39" font-size="18" font-weight="600">완전 예약</text>
+  <text class="muted" x="571" y="39" font-size="14">폭은 실제 비율 아님</text>
+  <rect class="stripe" x="38" y="69" width="105" height="63"/>
+  <rect class="wash" x="151" y="69" width="369" height="63"/>
+  <rect class="stripe" x="528" y="69" width="154" height="63"/>
+  <line class="accent-rule" x1="151" y1="69" x2="151" y2="132" stroke-width="2"/>
+  <line class="accent-rule" x1="520" y1="69" x2="520" y2="132" stroke-width="2"/>
+  <text class="ink" x="49" y="95" font-size="16" font-weight="600">64GB</text>
+  <text class="muted" x="49" y="118" font-size="14">앞 guard</text>
+  <text class="accent" x="171" y="106" font-size="23" font-weight="600">Sandbox 1TB</text>
+  <text class="ink" x="543" y="95" font-size="16" font-weight="600">288GB</text>
+  <text class="muted" x="543" y="118" font-size="14">뒤 guard</text>
+  <text class="muted" x="38" y="166" font-size="15">Sandboxed Pointer: 시작 주소　　BoundedSize: 길이 32GB 미만</text>
+  <line class="hair" x1="38" y1="192" x2="682" y2="192"/>
+  <text class="ink" x="38" y="226" font-size="18" font-weight="600">부분 예약</text>
+  <text class="muted" x="147" y="226" font-size="15">논리적 Sandbox 크기와 실제 예약 크기가 다름</text>
+  <rect class="wash" x="38" y="250" width="232" height="64"/>
+  <rect class="paper rule" x="278" y="250" width="404" height="64" fill="none" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text class="ink" x="54" y="288" font-size="16">실제로 예약한 범위</text>
+  <text class="muted" x="297" y="288" font-size="16">미예약 범위 · 다른 매핑 가능</text>
+</svg>

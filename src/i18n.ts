@@ -3,7 +3,7 @@ export const locales = ['en', 'ko'] as const
 export type Locale = (typeof locales)[number]
 
 export const defaultLocale: Locale = 'en'
-// Korean is generated only for translated post detail pages.
+// Korean is generated only for post detail pages.
 // Shared pages such as home, About, archives, tags and search stay unprefixed.
 export const prefixedLocales: readonly Locale[] = []
 

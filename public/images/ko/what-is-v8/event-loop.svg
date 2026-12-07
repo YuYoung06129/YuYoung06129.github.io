@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="326" viewBox="0 0 960 326" role="img" aria-labelledby="event-loop-title event-loop-desc">
+  <title id="event-loop-title">타이머 콜백의 실행 순서</title>
+  <desc id="event-loop-desc">V8이 console.log와 setTimeout 호출을 실행하는 동안 호스트의 console API가 A와 C를 출력하고 B 콜백이 등록된다. 호스트 타이머가 준비되고 현재 동기 코드가 끝나면 이벤트 루프를 거쳐 V8이 콜백을 실행하고 console API가 B를 출력한다.</desc>
+  <style>
+    .paper { fill: #faf8f5; } .ink { fill: #26211d; } .muted { fill: #645c54; } .accent { fill: #a4623d; }
+    .box { fill: none; stroke: #a79c92; stroke-width: 2; } .accent-box { fill: none; stroke: #a4623d; stroke-width: 2; }
+    .arrow { fill: none; stroke: #645c54; stroke-width: 2.5; stroke-linecap: square; stroke-linejoin: miter; }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+    text.mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #181511; } .ink { fill: #f1ede4; } .muted { fill: #b1aba0; } .accent { fill: #e8a973; }
+      .box { stroke: #8f8379; } .accent-box { stroke: #e8a973; } .arrow { stroke: #b1aba0; }
+    }
+  </style>
+  <rect class="paper" width="960" height="326"/>
+  <text class="muted" x="36" y="35" font-size="16">현재 JavaScript 실행</text>
+  <path class="arrow" d="M166 98 H226 M218 90 L226 98 L218 106 M426 98 H486 M478 90 L486 98 L478 106 M616 98 H676 M668 90 L676 98 L668 106"/>
+  <path class="arrow" d="M326 138 V202 M318 194 L326 202 L334 194 M426 242 H676 M668 234 L676 242 L668 250 M796 138 V202 M788 194 L796 202 L804 194"/>
+  <rect class="box" x="36" y="58" width="130" height="80"/>
+  <rect class="box" x="226" y="58" width="200" height="80" rx="8"/>
+  <rect class="box" x="486" y="58" width="130" height="80"/>
+  <rect class="box" x="676" y="58" width="240" height="80"/>
+  <rect class="box" x="226" y="202" width="200" height="80" rx="8"/>
+  <rect class="accent-box" x="676" y="202" width="240" height="80"/>
+  <text class="ink mono" x="101" y="105" font-size="18" text-anchor="middle">A 출력</text>
+  <text class="ink" x="326" y="92" font-size="21" font-weight="600" text-anchor="middle">setTimeout</text>
+  <text class="muted" x="326" y="121" font-size="16" text-anchor="middle">B 콜백 등록</text>
+  <text class="ink mono" x="551" y="105" font-size="18" text-anchor="middle">C 출력</text>
+  <text class="ink" x="796" y="105" font-size="20" text-anchor="middle">동기 코드 종료</text>
+  <text class="ink" x="326" y="237" font-size="21" font-weight="600" text-anchor="middle">호스트 타이머</text>
+  <text class="muted" x="326" y="266" font-size="16" text-anchor="middle">지연 조건 충족</text>
+  <text class="muted" x="551" y="226" font-size="15" text-anchor="middle">이벤트 루프를 거쳐</text>
+  <text class="accent" x="796" y="237" font-size="21" font-weight="600" text-anchor="middle">V8이 콜백 실행</text>
+  <text class="muted mono" x="796" y="266" font-size="16" text-anchor="middle">B 출력</text>
+  <text class="muted" x="36" y="312" font-size="16">출력: A → C → B</text>
+</svg>

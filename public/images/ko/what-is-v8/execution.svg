@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="234" viewBox="0 0 960 234" role="img" aria-labelledby="execution-title execution-desc" id="execution-root">
+  <title id="execution-title">JavaScript 소스부터 Ignition 실행까지</title>
+  <desc id="execution-desc">add 함수 소스를 Parser가 AST로 만들고, 생성된 Bytecode를 Ignition이 실행한다. add(10, 20) 호출의 반환값은 30이다.</desc>
+  <style>
+    .paper { fill: #faf8f5; }
+    .ink { fill: #26211d; }
+    .muted { fill: #645c54; }
+    .accent { fill: #a4623d; }
+    .box { fill: none; stroke: #a79c92; stroke-width: 2; }
+    .accent-box { fill: none; stroke: #a4623d; stroke-width: 2; }
+    .arrow { fill: none; stroke: #645c54; stroke-width: 2.5; stroke-linecap: square; stroke-linejoin: miter; }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+    text.mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #181511; }
+      .ink { fill: #f1ede4; }
+      .muted { fill: #b1aba0; }
+      .accent { fill: #e8a973; }
+      .box { stroke: #8f8379; }
+      .accent-box { stroke: #e8a973; }
+      .arrow { stroke: #b1aba0; }
+    }
+  </style>
+  <rect class="paper" x="0" y="0" width="960" height="234"/>
+
+  <path class="arrow" d="M199 112 H220 M213 105 L220 112 L213 119"/>
+  <path class="arrow" d="M399 112 H420 M413 105 L420 112 L413 119"/>
+  <path class="arrow" d="M619 112 H640 M633 105 L640 112 L633 119"/>
+  <path class="arrow" d="M819 112 H840 M833 105 L840 112 L833 119"/>
+
+  <rect class="box" x="40" y="55" width="150" height="114"/>
+  <rect class="box" x="230" y="55" width="160" height="114" rx="8"/>
+  <rect class="box" x="430" y="55" width="180" height="114"/>
+  <rect class="box" x="650" y="55" width="160" height="114" rx="8"/>
+  <rect class="accent-box" x="850" y="55" width="80" height="114"/>
+
+  <text class="ink" x="115" y="103" font-size="21" font-weight="600" text-anchor="middle">add 함수</text>
+  <text class="muted mono" x="115" y="139" font-size="15" text-anchor="middle">return a + b</text>
+  <text class="ink" x="310" y="103" font-size="23" font-weight="600" text-anchor="middle">Parser</text>
+  <text class="muted" x="310" y="139" font-size="17" text-anchor="middle">AST 생성</text>
+  <text class="ink" x="520" y="103" font-size="23" font-weight="600" text-anchor="middle">Bytecode</text>
+  <text class="muted" x="520" y="139" font-size="17" text-anchor="middle">V8 명령어</text>
+  <text class="ink" x="730" y="103" font-size="23" font-weight="600" text-anchor="middle">Ignition</text>
+  <text class="muted" x="730" y="139" font-size="17" text-anchor="middle">Bytecode 실행</text>
+  <text class="accent" x="890" y="104" font-size="31" font-weight="600" text-anchor="middle">30</text>
+  <text class="muted" x="890" y="139" font-size="14" text-anchor="middle">반환값</text>
+</svg>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="294" viewBox="0 0 960 294" role="img" aria-labelledby="pointer-offsets-title pointer-offsets-desc">
+  <title id="pointer-offsets-title">Compressed Pointer와 Sandboxed Pointer가 표현하는 주소 범위</title>
+  <desc id="pointer-offsets-desc">Compressed Pointer는 4GB 힙 영역의 기준 주소에 32비트 오프셋을 더해 힙 안의 주소를 나타낸다. Sandboxed Pointer는 1TB 데스크톱 구성에서 Sandbox 기준 주소에 40비트 오프셋을 더해 Sandbox 안의 주소를 나타낸다. 두 기준 주소는 같은 값일 수 있지만 표현 가능한 범위가 다르다. 실제 저장 형식의 태그와 시프트는 생략한 개념도다.</desc>
+  <style>
+    .paper{fill:#faf8f5}.ink{fill:#26211d}.muted{fill:#645c54}.accent{fill:#a4623d}
+    .rule{stroke:#b8aea2}.soft-rule{stroke:#ded7ce}
+    text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Noto Sans CJK KR",sans-serif}
+    @media(prefers-color-scheme:dark){
+      .paper{fill:#181511}.ink{fill:#f1ede4}.muted{fill:#b1aba0}.accent{fill:#e8a973}
+      .rule{stroke:#82776d}.soft-rule{stroke:#38332e}
+    }
+  </style>
+  <rect class="paper" width="960" height="294"/>
+  <text class="ink" x="48" y="43" font-size="18" font-weight="600">Compressed Pointer</text>
+  <rect x="48" y="62" width="255" height="61" rx="5" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="67" y="100" font-size="19">4GB 힙 기준 주소</text>
+  <text class="muted" x="318" y="101" font-size="27">+</text>
+  <rect x="349" y="62" width="222" height="61" rx="5" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="368" y="100" font-size="18">32비트 오프셋</text>
+  <path d="M589 93 H640 M632 87 L640 93 L632 99" class="rule" fill="none" stroke-width="2"/>
+  <rect x="645" y="62" width="267" height="61" rx="5" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="664" y="89" font-size="19">4GB 힙 안의 주소</text>
+  <text class="muted" x="664" y="111" font-size="15">예: JSObject</text>
+  <line x1="48" y1="145" x2="912" y2="145" class="soft-rule" stroke-width="1"/>
+  <text class="ink" x="48" y="180" font-size="18" font-weight="600">Sandboxed Pointer</text>
+  <rect x="48" y="199" width="255" height="61" rx="5" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="67" y="237" font-size="19">Sandbox 기준 주소</text>
+  <text class="muted" x="318" y="238" font-size="27">+</text>
+  <rect x="349" y="199" width="222" height="61" rx="5" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="368" y="237" font-size="18">40비트 오프셋</text>
+  <path d="M589 230 H640 M632 224 L640 230 L632 236" class="rule" fill="none" stroke-width="2"/>
+  <rect x="645" y="199" width="267" height="61" rx="5" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="664" y="226" font-size="19">Sandbox 안의 주소</text>
+  <text class="muted" x="664" y="248" font-size="15">예: backing store</text>
+  <text class="muted" x="48" y="286" font-size="14">기준 주소 값은 같을 수 있음 · 주소 복원을 단순화한 그림 · 1TB는 기본 데스크톱 기준</text>
+</svg>

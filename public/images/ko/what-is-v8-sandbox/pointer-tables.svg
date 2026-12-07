@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="260" viewBox="0 0 960 260" role="img" aria-labelledby="pointer-tables-title pointer-tables-desc">
+  <title id="pointer-tables-title">Sandbox 안의 핸들로 바깥쪽 객체에 접근하는 경로</title>
+  <desc id="pointer-tables-desc">Sandbox 안의 객체 필드는 실제 주소 대신 handle을 저장한다. 이 값으로 Sandbox 밖의 EPT 또는 TPT 항목을 조회하고 타입을 확인한 뒤 외부 객체나 신뢰된 V8 객체의 주소를 사용한다.</desc>
+  <style>
+    .paper{fill:#faf8f5}.ink{fill:#26211d}.muted{fill:#645c54}.accent{fill:#a4623d}
+    .rule{stroke:#b8aea2}.accent-rule{stroke:#a4623d}
+    .mono{font-family:ui-monospace,"Cascadia Code",Consolas,"Liberation Mono",monospace}
+    text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Noto Sans CJK KR",sans-serif}
+    @media(prefers-color-scheme:dark){
+      .paper{fill:#181511}.ink{fill:#f1ede4}.muted{fill:#b1aba0}.accent{fill:#e8a973}
+      .rule{stroke:#82776d}.accent-rule{stroke:#e8a973}
+    }
+  </style>
+  <rect class="paper" width="960" height="260"/>
+  <text class="muted" x="48" y="46" font-size="17">Sandbox 안</text>
+  <text class="muted" x="430" y="46" font-size="17">Sandbox 밖</text>
+  <line x1="380" y1="61" x2="380" y2="235" class="rule" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M318 151 H421 M413 145 L421 151 L413 157" class="rule" fill="none" stroke-width="2" stroke-linejoin="miter"/>
+  <path d="M700 151 H736 M728 145 L736 151 L728 157" class="rule" fill="none" stroke-width="2" stroke-linejoin="miter"/>
+  <rect x="48" y="82" width="270" height="140" rx="6" class="rule" fill="none" stroke-width="1.8"/>
+  <text class="ink" x="68" y="122" font-size="21" font-weight="600">객체 필드</text>
+  <text class="accent mono" x="68" y="161" font-size="23">handle</text>
+  <text class="muted" x="68" y="193" font-size="16">실제 주소가 아닌 핸들</text>
+  <rect x="430" y="82" width="270" height="140" rx="6" class="rule" fill="none" stroke-width="1.8"/>
+  <text class="ink" x="450" y="122" font-size="21" font-weight="600">EPT / TPT 항목</text>
+  <text class="ink mono" x="450" y="158" font-size="18">tag + address</text>
+  <text class="muted" x="450" y="193" font-size="16">타입 확인 후 주소 사용</text>
+  <rect x="744" y="82" width="168" height="140" rx="6" class="rule" fill="none" stroke-width="1.8"/>
+  <text class="ink" x="762" y="122" font-size="19" font-weight="600">바깥쪽 대상</text>
+  <text class="muted" x="762" y="162" font-size="16">외부 C++ 객체</text>
+  <text class="muted" x="762" y="193" font-size="16">신뢰된 V8 객체</text>
+</svg>

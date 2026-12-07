@@ -7,6 +7,12 @@ dist/
 # local writing-skill working files
 _workspace/
 
+# local diagram source files (published SVGs live in public/images/)
+/src/diagrams/
+
+# local documentation
+/docs/
+
 # dependencies
 node_modules/
 

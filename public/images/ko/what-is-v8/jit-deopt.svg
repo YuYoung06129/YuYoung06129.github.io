@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img" aria-labelledby="jit-deopt-title jit-deopt-desc" id="jit-deopt-root">
+  <title id="jit-deopt-title">V8 실행 경로와 Deoptimization</title>
+  <desc id="jit-deopt-desc">Bytecode를 Ignition에서 처음 실행한다. 이후 Ignition에 머무르거나 Sparkplug 또는 Maglev·TurboFan을 이용할 수 있다. 최적화된 코드는 실행을 지속하다 검사 실패 또는 의존성 무효화 시 Deoptimization으로 일반 경로에 복귀할 수 있다. 모든 단계를 반드시 거치지는 않는다.</desc>
+  <style>
+    .paper { fill: #faf8f5; }
+    .node { fill: #fffdfa; stroke: #91877d; stroke-width: 2; }
+    .ink { fill: #26211d; }
+    .muted { fill: #645c54; }
+    .accent { fill: #a4623d; }
+    .arrow { fill: none; stroke: #514a43; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .accent-arrow { fill: none; stroke: #a4623d; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow-tip { fill: #514a43; }
+    .accent-tip { fill: #a4623d; }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+    text.mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #181511; }
+      .node { fill: #211d19; stroke: #91857a; }
+      .ink { fill: #f1ede4; }
+      .muted { fill: #b1aba0; }
+      .accent { fill: #e8a973; }
+      .arrow { stroke: #c2b8ac; }
+      .accent-arrow { stroke: #e8a973; }
+      .arrow-tip { fill: #c2b8ac; }
+      .accent-tip { fill: #e8a973; }
+    }
+  </style>
+  <defs>
+    <marker id="jit-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path class="arrow-tip" d="M0 0 L9 4.5 L0 9 Z"/></marker>
+    <marker id="jit-accent-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path class="accent-tip" d="M0 0 L9 4.5 L0 9 Z"/></marker>
+  </defs>
+  <rect class="paper" width="960" height="580"/>
+  <path class="arrow" d="M268 246 H312 M312 106 V380"/>
+  <path class="arrow" d="M312 106 H360" marker-end="url(#jit-arrow)"/>
+  <path class="arrow" d="M312 244 H360" marker-end="url(#jit-arrow)"/>
+  <path class="arrow" d="M312 380 H360" marker-end="url(#jit-arrow)"/>
+  <path class="arrow" d="M623 379 H696" marker-end="url(#jit-arrow)"/>
+  <path class="accent-arrow" d="M808 429 V463" marker-end="url(#jit-accent-arrow)" stroke-dasharray="6 5"/>
+  <rect class="node" x="48" y="190" width="220" height="112" rx="2"/>
+  <rect class="node" x="368" y="63" width="255" height="86" rx="10"/>
+  <rect class="node" x="368" y="201" width="255" height="86" rx="10"/>
+  <rect class="node" x="368" y="337" width="255" height="86" rx="10"/>
+  <rect class="node" x="704" y="338" width="208" height="91" rx="2"/>
+  <rect class="node" x="704" y="463" width="208" height="82" rx="10"/>
+  <text x="158" y="237" text-anchor="middle" font-size="27" font-weight="600" class="ink">Bytecode</text>
+  <text x="158" y="272" text-anchor="middle" font-size="17" class="muted">초기 Ignition 실행</text>
+  <text x="496" y="100" text-anchor="middle" font-size="25" font-weight="600" class="ink">Ignition</text>
+  <text x="496" y="130" text-anchor="middle" font-size="17" class="muted">이 단계에서 계속 실행</text>
+  <text x="496" y="238" text-anchor="middle" font-size="25" font-weight="600" class="ink">Sparkplug</text>
+  <text x="496" y="268" text-anchor="middle" font-size="17" class="muted">빠른 기계어 실행</text>
+  <text x="496" y="374" text-anchor="middle" font-size="22" font-weight="600" class="ink">Maglev / TurboFan</text>
+  <text x="496" y="404" text-anchor="middle" font-size="16" class="muted">Feedback 기반 최적화</text>
+  <text x="808" y="373" text-anchor="middle" font-size="21" font-weight="600" class="ink">최적화 코드</text>
+  <text x="808" y="402" text-anchor="middle" font-size="18" class="muted">실행 지속</text>
+  <text x="808" y="495" text-anchor="middle" font-size="21" font-weight="600" class="ink">Deoptimization</text>
+  <text x="808" y="524" text-anchor="middle" font-size="16" class="muted">일반 경로로 복귀</text>
+  <text x="538" y="454" font-size="14" class="muted">검사 실패 / 의존성 무효화 시</text>
+</svg>

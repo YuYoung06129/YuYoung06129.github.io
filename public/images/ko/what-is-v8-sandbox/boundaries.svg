@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" role="img" aria-labelledby="boundaries-title boundaries-desc">
+  <title id="boundaries-title">Renderer Process 안팎의 두 Sandbox 경계</title>
+  <desc id="boundaries-desc">Chrome Renderer Sandbox는 Renderer Process의 권한을 제한한다. 그 프로세스 안의 V8 Sandbox는 신뢰하지 않는 V8 힙을 다른 Renderer 메모리와 구분한다. Browser Process와 운영체제 자원은 Renderer 밖에 있다.</desc>
+  <style>
+    .paper{fill:#faf8f5}.ink{fill:#26211d}.muted{fill:#645c54}.accent{fill:#a4623d}
+    .rule{stroke:#b8aea2}.accent-rule{stroke:#a4623d}
+    text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Noto Sans CJK KR",sans-serif}
+    @media(prefers-color-scheme:dark){
+      .paper{fill:#181511}.ink{fill:#f1ede4}.muted{fill:#b1aba0}.accent{fill:#e8a973}
+      .rule{stroke:#82776d}.accent-rule{stroke:#e8a973}
+    }
+  </style>
+  <rect class="paper" width="960" height="290"/>
+  <text class="ink" x="48" y="38" font-size="21" font-weight="600">Renderer Process</text>
+  <text class="muted" x="320" y="38" font-size="16">Chrome Renderer Sandbox: 프로세스 권한 제한</text>
+  <rect x="48" y="58" width="660" height="205" rx="7" class="rule" fill="none" stroke-width="1.8"/>
+  <rect x="72" y="93" width="258" height="138" rx="6" class="accent-rule" fill="none" stroke-width="2"/>
+  <text class="accent" x="92" y="130" font-size="21" font-weight="600">V8 Sandbox</text>
+  <text class="ink" x="92" y="168" font-size="18">신뢰하지 않는 V8 힙</text>
+  <text class="muted" x="92" y="201" font-size="16">프로세스 내부 메모리 경계</text>
+  <rect x="352" y="93" width="328" height="138" rx="6" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="372" y="130" font-size="18" font-weight="600">같은 Renderer의 다른 메모리</text>
+  <text class="muted" x="372" y="168" font-size="16">Trusted Space · 포인터 테이블</text>
+  <text class="muted" x="372" y="201" font-size="16">스택 · 그 밖의 프로세스 메모리</text>
+  <text class="muted" x="744" y="78" font-size="16">권한 경계 바깥</text>
+  <rect x="744" y="93" width="168" height="138" rx="6" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="762" y="130" font-size="18" font-weight="600">Renderer 밖</text>
+  <text class="muted" x="762" y="168" font-size="16">Browser Process</text>
+  <text class="muted" x="762" y="201" font-size="16">운영체제 자원</text>
+</svg>

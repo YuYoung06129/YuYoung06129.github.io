@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" role="img" aria-labelledby="boundaries-title boundaries-desc">
+  <title id="boundaries-title">V8 and Chrome Renderer sandbox boundaries</title>
+  <desc id="boundaries-desc">The Chrome Renderer Sandbox restricts the renderer process. Within that process, the V8 Sandbox separates untrusted V8 heap memory from other renderer memory. The Browser Process and operating system resources are outside the renderer.</desc>
+  <style>
+    .paper{fill:#faf8f5}.ink{fill:#26211d}.muted{fill:#645c54}.accent{fill:#a4623d}
+    .rule{stroke:#b8aea2}.accent-rule{stroke:#a4623d}
+    text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Malgun Gothic","Noto Sans CJK KR",sans-serif}
+    @media(prefers-color-scheme:dark){
+      .paper{fill:#181511}.ink{fill:#f1ede4}.muted{fill:#b1aba0}.accent{fill:#e8a973}
+      .rule{stroke:#82776d}.accent-rule{stroke:#e8a973}
+    }
+  </style>
+  <rect class="paper" width="960" height="290"/>
+  <text class="ink" x="48" y="38" font-size="21" font-weight="600">Renderer Process</text>
+  <text class="muted" x="320" y="38" font-size="16">Chrome Renderer Sandbox: process permissions</text>
+  <rect x="48" y="58" width="660" height="205" rx="7" class="rule" fill="none" stroke-width="1.8"/>
+  <rect x="72" y="93" width="258" height="138" rx="6" class="accent-rule" fill="none" stroke-width="2"/>
+  <text class="accent" x="92" y="130" font-size="21" font-weight="600">V8 Sandbox</text>
+  <text class="ink" x="92" y="168" font-size="18">Untrusted V8 heap</text>
+  <text class="muted" x="92" y="201" font-size="16">In-process boundary</text>
+  <rect x="352" y="93" width="328" height="138" rx="6" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="372" y="130" font-size="18" font-weight="600">Other Renderer memory</text>
+  <text class="muted" x="372" y="168" font-size="16">Trusted Space · pointer tables</text>
+  <text class="muted" x="372" y="201" font-size="16">Stack · other process memory</text>
+  <text class="muted" x="726" y="78" font-size="16">Beyond boundary</text>
+  <rect x="726" y="93" width="186" height="138" rx="6" class="rule" fill="none" stroke-width="1.5"/>
+  <text class="ink" x="744" y="130" font-size="16" font-weight="600">Outside Renderer</text>
+  <text class="muted" x="744" y="168" font-size="16">Browser Process</text>
+  <text class="muted" x="744" y="201" font-size="16">OS resources</text>
+</svg>

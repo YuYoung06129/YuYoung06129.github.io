@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" role="img" aria-labelledby="object-shapes-title object-shapes-desc" id="object-shapes-root">
+  <title id="object-shapes-title">속성 추가 순서와 최종 Map의 관계</title>
+  <desc id="object-shapes-desc">개념도에서 빈 객체로 시작한 a와 b는 name 다음 age를 추가해 Map A를 공유하고, c는 age 다음 name을 추가해 Map B에 도달한다. 실제 Map 공유는 필드 표현과 V8 상태에 따라 달라질 수 있다.</desc>
+  <style>
+    .paper { fill: #faf8f5; }
+    .ink { fill: #26211d; }
+    .muted { fill: #645c54; }
+    .accent { fill: #a4623d; }
+    .box { fill: none; stroke: #a79c92; stroke-width: 2; }
+    .accent-box { fill: none; stroke: #a4623d; stroke-width: 2; }
+    .arrow { fill: none; stroke: #645c54; stroke-width: 2.5; stroke-linecap: square; stroke-linejoin: miter; }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+    text.mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #181511; }
+      .ink { fill: #f1ede4; }
+      .muted { fill: #b1aba0; }
+      .accent { fill: #e8a973; }
+      .box { stroke: #8f8379; }
+      .accent-box { stroke: #e8a973; }
+      .arrow { stroke: #b1aba0; }
+    }
+  </style>
+  <rect class="paper" x="0" y="0" width="960" height="370"/>
+
+  <path class="arrow" d="M186 188 H230 M230 101 V267 M230 101 H285 M278 94 L285 101 L278 108 M230 267 H285 M278 260 L285 267 L278 274"/>
+  <path class="arrow" d="M550 101 H650 M643 94 L650 101 L643 108"/>
+  <path class="arrow" d="M550 267 H650 M643 260 L650 267 L643 274"/>
+  <circle cx="230" cy="188" r="4" class="muted"/>
+
+  <rect class="box" x="55" y="143" width="125" height="90"/>
+  <rect class="box" x="295" y="54" width="245" height="95" rx="8"/>
+  <rect class="box" x="295" y="220" width="245" height="95" rx="8"/>
+  <rect class="accent-box" x="660" y="54" width="255" height="95"/>
+  <rect class="box" x="660" y="220" width="255" height="95"/>
+
+  <text class="ink mono" x="117" y="187" font-size="31" font-weight="600" text-anchor="middle">{}</text>
+  <text class="muted" x="117" y="211" font-size="16" text-anchor="middle">빈 객체</text>
+  <text class="ink mono" x="417" y="93" font-size="25" font-weight="600" text-anchor="middle">a, b</text>
+  <text class="muted mono" x="417" y="124" font-size="20" text-anchor="middle">name → age</text>
+  <text class="ink mono" x="417" y="259" font-size="25" font-weight="600" text-anchor="middle">c</text>
+  <text class="muted mono" x="417" y="290" font-size="20" text-anchor="middle">age → name</text>
+  <text class="accent" x="787" y="93" font-size="26" font-weight="600" text-anchor="middle">Map A</text>
+  <text class="muted" x="787" y="124" font-size="17" text-anchor="middle">a · b 공유</text>
+  <text class="ink" x="787" y="259" font-size="26" font-weight="600" text-anchor="middle">Map B</text>
+  <text class="muted" x="787" y="290" font-size="17" text-anchor="middle">c의 다른 형태</text>
+</svg>
