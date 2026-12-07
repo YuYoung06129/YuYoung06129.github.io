@@ -268,10 +268,10 @@ When a Map check fails, V8 can deoptimize that execution. A change to a Map or f
 
 ## References
 
-[^1]: [V8 Preparser](https://v8.dev/blog/preparser).
-[^2]: [V8 Maglev: execution tiers and optimization](https://v8.dev/blog/maglev).
-[^3]: [V8 Fast properties: object shapes and storage](https://v8.dev/blog/fast-properties).
-[^4]: [V8 Hidden Classes and Inline Caches](https://chromium.googlesource.com/v8/v8/+/refs/heads/main/docs/runtime/hidden-classes-and-ics.md).
-[^5]: [V8 Elements kinds](https://v8.dev/blog/elements-kinds).
-[^6]: [V8 Orinoco GC](https://v8.dev/blog/trash-talk).
-[^7]: [Project Zero analysis of CVE-2020-16009](https://googleprojectzero.github.io/0days-in-the-wild/0day-RCAs/2020/CVE-2020-16009.html).
+[^1]: https://v8.dev/blog/preparser
+[^2]: https://v8.dev/blog/maglev
+[^3]: https://v8.dev/blog/fast-properties
+[^4]: https://chromium.googlesource.com/v8/v8/+/refs/heads/main/docs/runtime/hidden-classes-and-ics.md
+[^5]: https://v8.dev/blog/elements-kinds
+[^6]: https://v8.dev/blog/trash-talk
+[^7]: https://googleprojectzero.github.io/0days-in-the-wild/0day-RCAs/2020/CVE-2020-16009.html
