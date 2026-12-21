@@ -15,7 +15,7 @@ I'm still learning, so if you spot anything I've gotten wrong, feel free to reac
 
 ## Challenge Description
 
-![Hello Ethernaut](/images/en/ethernaut_hello_ethernaut/hello-ethernaut.svg)
+<img src="/images/en/ethernaut_hello_ethernaut/hello-ethernaut.svg" alt="Hello Ethernaut" width="493" height="299" />
 
 This level walks you through the very basics of how to play the game.
 

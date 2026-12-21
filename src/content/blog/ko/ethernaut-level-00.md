@@ -15,7 +15,7 @@ comment: false
 
 ## 문제 지문
 
-![Hello Ethernaut](/images/ko/ethernaut_hello_ethernaut/hello-ethernaut.svg)
+<img src="/images/ko/ethernaut_hello_ethernaut/hello-ethernaut.svg" alt="Hello Ethernaut" width="493" height="299" />
 
 This level walks you through the very basics of how to play the game.
 
