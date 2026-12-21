@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="tagged-values-title tagged-values-desc" id="tagged-values-root">
+  <title id="tagged-values-title">Smi and HeapNumber in DebugPrint</title>
+  <desc id="tagged-values-desc">In the Node 22 DebugPrint example, 20 appears as a Smi and 1.5 as a HeapNumber object. Numbers may use other representations in different storage locations.</desc>
+  <style>
+    .paper { fill: #faf8f5; }
+    .node { fill: #fffdfa; stroke: #91877d; stroke-width: 2; }
+    .focus { fill: #fffdfa; stroke: #a4623d; stroke-width: 2.4; }
+    .ink { fill: #26211d; }
+    .muted { fill: #645c54; }
+    .accent { fill: #a4623d; }
+    .line { fill: none; stroke: #514a43; stroke-width: 2.2; }
+    .rule { stroke: #c8bdb1; stroke-width: 1.5; }
+    .tip { fill: #514a43; }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+    .mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #181511; }
+      .node { fill: #211d19; stroke: #91857a; }
+      .focus { fill: #211d19; stroke: #e8a973; }
+      .ink { fill: #f1ede4; }
+      .muted { fill: #b1aba0; }
+      .accent { fill: #e8a973; }
+      .line, .rule { stroke: #c2b8ac; }
+      .tip { fill: #c2b8ac; }
+    }
+  </style>
+  <defs>
+      <style>#tagged-values-root .paper { fill: #faf8f5; }
+      #tagged-values-root .node { fill: #fffdfa; stroke: #91877d; stroke-width: 2; }
+      #tagged-values-root .focus { fill: #fffdfa; stroke: #a4623d; stroke-width: 2.4; }
+      #tagged-values-root .ink { fill: #26211d; }
+      #tagged-values-root .muted { fill: #645c54; }
+      #tagged-values-root .accent { fill: #a4623d; }
+      #tagged-values-root .line { fill: none; stroke: #514a43; stroke-width: 2.2; }
+      #tagged-values-root .rule { stroke: #c8bdb1; stroke-width: 1.5; }
+      #tagged-values-root .tip { fill: #514a43; }
+      #tagged-values-root text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+      #tagged-values-root .mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+      @media (prefers-color-scheme: dark) {
+#tagged-values-root .paper { fill: #181511; }
+      #tagged-values-root .node { fill: #211d19; stroke: #91857a; }
+      #tagged-values-root .focus { fill: #211d19; stroke: #e8a973; }
+      #tagged-values-root .ink { fill: #f1ede4; }
+      #tagged-values-root .muted { fill: #b1aba0; }
+      #tagged-values-root .accent { fill: #e8a973; }
+      #tagged-values-root .line, #tagged-values-root .rule { stroke: #c2b8ac; }
+      #tagged-values-root .tip { fill: #c2b8ac; }
+}</style><marker id="tagged-values-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path class="tip" d="M0 0 L9 4.5 L0 9 Z"/></marker></defs>
+  <rect class="paper" width="960" height="360"/>
+  <text x="70" y="62" class="muted" font-size="18">Input</text>
+  <text x="328" y="62" class="muted" font-size="18">DebugPrint output</text>
+  <text x="662" y="62" class="muted" font-size="18">Heap object</text>
+  <path class="rule" d="M70 78 H890"/>
+  <path class="line" d="M240 143 H320" marker-end="url(#tagged-values-arrow)"/>
+  <path class="line" d="M240 251 H320" marker-end="url(#tagged-values-arrow)"/>
+  <path class="line" d="M590 251 H652" marker-end="url(#tagged-values-arrow)"/>
+  <rect class="node" x="70" y="109" width="170" height="68" rx="2"/>
+  <rect class="node" x="328" y="109" width="262" height="68" rx="2"/>
+  <rect class="node" x="70" y="217" width="170" height="68" rx="2"/>
+  <rect class="node" x="328" y="217" width="262" height="68" rx="2"/>
+  <rect class="focus" x="660" y="206" width="230" height="90" rx="2"/>
+  <text x="155" y="152" class="ink mono" font-size="24" text-anchor="middle">20</text>
+  <text x="458" y="152" class="ink mono" font-size="22" text-anchor="middle">Smi (20)</text>
+  <text x="155" y="260" class="ink mono" font-size="24" text-anchor="middle">1.5</text>
+  <text x="458" y="260" class="ink" font-size="22" text-anchor="middle">HeapNumber ref</text>
+  <text x="775" y="142" class="muted" font-size="18" text-anchor="middle">No number object</text>
+  <text x="775" y="242" class="ink mono" font-size="22" text-anchor="middle">HeapNumber</text>
+  <text x="775" y="274" class="accent mono" font-size="20" text-anchor="middle">value: 1.5</text>
+  <text x="70" y="333" class="muted" font-size="17">This diagram shows the two DebugPrint calls above.</text>
+</svg>

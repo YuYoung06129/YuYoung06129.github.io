@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="466" viewBox="0 0 960 466" role="img" aria-labelledby="state-changes-title state-changes-desc" id="state-changes-root">
+  <title id="state-changes-title">같은 객체를 세 번 출력했을 때</title>
+  <desc id="state-changes-desc">Node 22.22.3에서 city를 추가하자 Map과 properties가 바뀌었고, 숫자 인덱스 0을 추가하자 elements가 바뀌었다.</desc>
+  <defs>
+      <style>#state-changes-root .paper { fill: #faf8f5; }
+      #state-changes-root .ink { fill: #26211d; }
+      #state-changes-root .muted { fill: #645c54; }
+      #state-changes-root .accent { fill: #a4623d; }
+      #state-changes-root .rule { stroke: #c8bdb1; stroke-width: 1.5; }
+      #state-changes-root .changed { fill: #fffdfa; stroke: #a4623d; stroke-width: 2; }
+      #state-changes-root text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+      #state-changes-root .mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+      @media (prefers-color-scheme: dark) {
+#state-changes-root .paper { fill: #181511; }
+      #state-changes-root .ink { fill: #f1ede4; }
+      #state-changes-root .muted { fill: #b1aba0; }
+      #state-changes-root .accent { fill: #e8a973; }
+      #state-changes-root .rule { stroke: #6b6055; }
+      #state-changes-root .changed { fill: #211d19; stroke: #e8a973; }
+}</style>
+  </defs>
+  <rect class="paper" width="960" height="466"/>
+  <text x="48" y="43" class="ink" font-size="23" font-weight="600">같은 객체를 세 번 출력했을 때</text>
+  <text x="48" y="83" class="muted" font-size="17">실행</text>
+  <text x="332" y="83" class="muted mono" font-size="17">map</text>
+  <text x="460" y="83" class="muted mono" font-size="17">properties</text>
+  <text x="710" y="83" class="muted mono" font-size="17">elements</text>
+  <path class="rule" d="M48 103 H912 M48 193 H912 M48 283 H912 M48 373 H912 M310 103 V373 M440 103 V373 M690 103 V373"/>
+
+  <text x="48" y="139" class="ink" font-size="19" font-weight="600">1  객체 생성</text>
+  <text x="48" y="167" class="muted mono" font-size="16">name: 'Kim', age: 20</text>
+  <text x="332" y="155" class="ink mono" font-size="21">M0</text>
+  <text x="460" y="139" class="ink mono" font-size="19">FixedArray[0]</text>
+  <text x="460" y="166" class="muted" font-size="16">빈 저장소</text>
+  <text x="710" y="139" class="ink mono" font-size="19">FixedArray[0]</text>
+  <text x="710" y="166" class="muted" font-size="16">같은 빈 저장소</text>
+
+  <text x="48" y="229" class="ink" font-size="19" font-weight="600">2  city 추가</text>
+  <text x="48" y="257" class="muted mono" font-size="16">o.city = 'Seoul'</text>
+  <text x="332" y="229" class="accent mono" font-size="21">M1</text>
+  <text x="332" y="256" class="muted" font-size="16">M0에서 전이</text>
+  <rect class="changed" x="451" y="201" width="228" height="73" rx="2"/>
+  <text x="460" y="229" class="ink mono" font-size="19">PropertyArray[3]</text>
+  <text x="460" y="256" class="accent mono" font-size="16">0: 'Seoul'</text>
+  <text x="710" y="229" class="ink mono" font-size="19">FixedArray[0]</text>
+  <text x="710" y="256" class="muted" font-size="16">그대로</text>
+
+  <text x="48" y="319" class="ink" font-size="19" font-weight="600">3  인덱스 0 추가</text>
+  <text x="48" y="347" class="muted mono" font-size="16">o[0] = 7</text>
+  <text x="332" y="335" class="ink mono" font-size="21">M1</text>
+  <text x="460" y="319" class="ink mono" font-size="19">PropertyArray[3]</text>
+  <text x="460" y="346" class="muted" font-size="16">그대로</text>
+  <rect class="changed" x="701" y="291" width="211" height="73" rx="2"/>
+  <text x="710" y="319" class="ink mono" font-size="19">FixedArray[17]</text>
+  <text x="710" y="346" class="accent mono" font-size="16">0: 7</text>
+
+  <text x="48" y="413" class="muted" font-size="17">M0·M1은 두 Map을 구분하려고 붙인 이름입니다.</text>
+  <text x="48" y="440" class="muted" font-size="17">첫 행의 properties와 elements는 같은 FixedArray[0]을 가리킵니다.</text>
+</svg>

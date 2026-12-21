@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510" role="img" aria-labelledby="jsobject-fields-title jsobject-fields-desc" id="jsobject-fields-root">
+  <title id="jsobject-fields-title">A JSObject with two properties</title>
+  <desc id="jsobject-fields-desc">In the Node 22 output, name and age use in-object fields; properties and elements refer to the same empty FixedArray. The Map describes instance size and property layout.</desc>
+  <style>
+    .paper { fill: #faf8f5; }
+    .node { fill: #fffdfa; stroke: #91877d; stroke-width: 2; }
+    .focus { fill: #fffdfa; stroke: #a4623d; stroke-width: 2.4; }
+    .ink { fill: #26211d; }
+    .muted { fill: #645c54; }
+    .accent { fill: #a4623d; }
+    .line { fill: none; stroke: #514a43; stroke-width: 2.2; }
+    .rule { stroke: #c8bdb1; stroke-width: 1.5; }
+    .tip { fill: #514a43; }
+    text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+    .mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #181511; }
+      .node { fill: #211d19; stroke: #91857a; }
+      .focus { fill: #211d19; stroke: #e8a973; }
+      .ink { fill: #f1ede4; }
+      .muted { fill: #b1aba0; }
+      .accent { fill: #e8a973; }
+      .line, .rule { stroke: #c2b8ac; }
+      .tip { fill: #c2b8ac; }
+    }
+  </style>
+  <defs>
+      <style>#jsobject-fields-root .paper { fill: #faf8f5; }
+      #jsobject-fields-root .node { fill: #fffdfa; stroke: #91877d; stroke-width: 2; }
+      #jsobject-fields-root .focus { fill: #fffdfa; stroke: #a4623d; stroke-width: 2.4; }
+      #jsobject-fields-root .ink { fill: #26211d; }
+      #jsobject-fields-root .muted { fill: #645c54; }
+      #jsobject-fields-root .accent { fill: #a4623d; }
+      #jsobject-fields-root .line { fill: none; stroke: #514a43; stroke-width: 2.2; }
+      #jsobject-fields-root .rule { stroke: #c8bdb1; stroke-width: 1.5; }
+      #jsobject-fields-root .tip { fill: #514a43; }
+      #jsobject-fields-root text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif; }
+      #jsobject-fields-root .mono { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace; }
+      @media (prefers-color-scheme: dark) {
+#jsobject-fields-root .paper { fill: #181511; }
+      #jsobject-fields-root .node { fill: #211d19; stroke: #91857a; }
+      #jsobject-fields-root .focus { fill: #211d19; stroke: #e8a973; }
+      #jsobject-fields-root .ink { fill: #f1ede4; }
+      #jsobject-fields-root .muted { fill: #b1aba0; }
+      #jsobject-fields-root .accent { fill: #e8a973; }
+      #jsobject-fields-root .line, #jsobject-fields-root .rule { stroke: #c2b8ac; }
+      #jsobject-fields-root .tip { fill: #c2b8ac; }
+}</style><marker id="jsobject-fields-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path class="tip" d="M0 0 L9 4.5 L0 9 Z"/></marker></defs>
+  <rect class="paper" width="960" height="510"/>
+  <path class="line" d="M465 151 H650" marker-end="url(#jsobject-fields-arrow)"/>
+  <path class="line" d="M465 222 H650" marker-end="url(#jsobject-fields-arrow)"/>
+  <path class="line" d="M465 287 H650" marker-end="url(#jsobject-fields-arrow)"/>
+  <rect class="node" x="60" y="65" width="405" height="395" rx="2"/>
+  <rect class="focus" x="650" y="111" width="255" height="82" rx="2"/>
+  <rect class="node" x="650" y="205" width="255" height="118" rx="2"/>
+  <text x="83" y="103" class="ink mono" font-size="24">JSObject o</text>
+  <path class="rule" d="M82 119 H442 M82 181 H442 M82 249 H442 M82 315 H442 M82 382 H442"/>
+  <text x="85" y="155" class="ink mono" font-size="21">map</text>
+  <text x="85" y="225" class="ink mono" font-size="20">properties</text>
+  <text x="85" y="291" class="ink mono" font-size="20">elements</text>
+  <text x="85" y="357" class="ink mono" font-size="20">name</text>
+  <text x="247" y="357" class="muted" font-size="18">String ref: Kim</text>
+  <text x="85" y="423" class="ink mono" font-size="20">age</text>
+  <text x="247" y="423" class="muted" font-size="18">Smi: 20</text>
+  <text x="674" y="147" class="ink mono" font-size="22">Map[40]</text>
+  <text x="674" y="177" class="accent" font-size="18">instance size: 40B</text>
+  <text x="674" y="246" class="ink mono" font-size="20">FixedArray[0]</text>
+  <text x="674" y="277" class="muted" font-size="18">same empty array</text>
+  <text x="674" y="302" class="muted" font-size="16">no name/age values here</text>
+  <text x="60" y="491" class="muted" font-size="17">Field layout from Node 22.22.3. Box widths are not proportional to byte size.</text>
+</svg>
