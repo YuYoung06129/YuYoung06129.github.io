@@ -127,9 +127,9 @@ export const config: Config = {
     description:
       'Security research, CVE analysis, web exploitation, forensics and cryptography.',
     lang: 'en',
-    favicon: '/umaru.png',
+    favicon: '/Pawmi_favicon.png',
     avatar: '/avatar.jpg',
-    ogImage: '/favicon.svg',
+    ogImage: '/Pawmi.png',
     since: 2025,
     theme: 'light',
     titleDelimiter: ' · ',

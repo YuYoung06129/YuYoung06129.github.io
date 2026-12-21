@@ -60,7 +60,7 @@ const ogUrl = new URL(withBase(ogImage), Astro.site ?? 'https://example.com')
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" href={withBase(config.site.favicon)} sizes="any" />
+    <link rel="icon" href={withBase(config.site.favicon)} type="image/png" sizes="256x256" />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content={themeColorHex(false)} />
     {stylesheets.map((href) => (
