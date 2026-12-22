@@ -2,7 +2,7 @@
 title: 'What is V8 Sandbox?'
 description: 'V8 Sandbox의 위협 모델과 메모리 경계, 포인터·테이블·Trusted Space가 힙 손상을 어떻게 가두는지 살펴봅니다.'
 publishDate: 2026-12-04
-readingMinutes: 27
+readingMinutes: 100
 tags: [javascript, v8, security, sandbox]
 language: 한국어
 draft: false

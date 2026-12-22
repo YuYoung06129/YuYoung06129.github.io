@@ -2,7 +2,7 @@
 title: 'Inside the V8 Heap'
 description: 'Add two properties to one JavaScript object and follow the changes to its Map, properties, and elements in DebugPrint.'
 publishDate: 2026-12-08
-readingMinutes: 19
+readingMinutes: 60
 tags: [javascript, v8, security]
 language: English
 draft: false

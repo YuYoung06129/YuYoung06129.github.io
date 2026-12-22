@@ -2,7 +2,7 @@
 title: 'Ethernaut: Hello Ethernaut'
 description: 'Ethernaut Web3 Wargame - Level 00: Hello Ethernaut'
 publishDate: 2026-12-21
-readingMinutes: 5
+readingMinutes: 20
 tags: [web3, ethernaut, javascript, solidity]
 language: English
 draft: false

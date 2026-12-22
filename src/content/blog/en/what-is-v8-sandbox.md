@@ -2,7 +2,7 @@
 title: 'What is V8 Sandbox?'
 description: 'How the V8 Sandbox confines heap corruption with an address-space boundary, bounded pointers, pointer tables, and Trusted Space.'
 publishDate: 2026-12-04
-readingMinutes: 27
+readingMinutes: 100
 tags: [javascript, v8, security, sandbox]
 language: English
 draft: false

@@ -2,7 +2,7 @@
 title: 'Inside the V8 Heap'
 description: '객체 하나에 속성을 추가하며 DebugPrint 출력의 Map, properties, elements가 어떻게 바뀌는지 따라갑니다.'
 publishDate: 2026-12-08
-readingMinutes: 19
+readingMinutes: 60
 tags: [javascript, v8, security]
 language: 한국어
 draft: false
