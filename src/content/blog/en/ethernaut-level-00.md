@@ -196,7 +196,7 @@ The console then displayed a message confirming that the level was complete.
 
 That's how I completed Level 0, **Hello Ethernaut**.
 
-## Solidity
+## Solidity Code
 
 ```solidity
 // SPDX-License-Identifier: MIT

@@ -196,7 +196,7 @@ MetaMask의 트랜잭션 요청 창에서 `고급 세부 정보 표시`를 누�
 
 이렇게 Level 0인 **Hello Ethernaut**을 풀어봤습니다.
 
-## solidity
+## Solidity Code
 
 ```solidity
 // SPDX-License-Identifier: MIT
