@@ -13,6 +13,9 @@ _workspace/
 # local documentation
 /docs/
 
+# local tests
+/tests/
+
 # dependencies
 node_modules/
 
