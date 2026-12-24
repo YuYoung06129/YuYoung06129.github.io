@@ -1,7 +1,7 @@
 ---
 title: 'Ethernaut: Coin Flip'
 description: 'Ethernaut Web3 Wargame - Level 03: Coin Flip'
-publishDate: 2026-12-23
+publishDate: 2026-12-24
 readingMinutes: 10
 tags: [web3, ethernaut, javascript, solidity]
 language: 한국어
