@@ -34,6 +34,9 @@ const blog = defineCollection({
           alt: z.string().optional(),
         })
         .optional(),
+      /** Optional square image for the /blog list. Put the file in public/
+       *  and use a local path such as `/images/blog/cover.jpg`. */
+      thumbnail: z.string().startsWith('/').optional(),
       /** Hidden from lists but still accessible by URL */
       draft: z.boolean().default(false),
       /** Per-post comment toggle */
